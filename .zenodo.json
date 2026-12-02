@@ -19,6 +19,11 @@
   ],
   "related_identifiers": [
     {
+      "identifier": "https://doi.org/10.5281/zenodo.24748807",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
       "identifier": "https://mathdiscoveries.org/results/exact-prefix-code-proportion-for-large-alphabets",
       "relation": "isSupplementTo",
       "resource_type": "other"
