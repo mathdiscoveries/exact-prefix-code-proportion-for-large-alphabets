@@ -1,0 +1,363 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "ExactPrefixCodeProportionForLargeAlphabets.Admissible",
+      "type": "ℕ → ExactPrefixCodeProportionForLargeAlphabets.Profile → Prop",
+      "value": "fun (b : ℕ) (L : ExactPrefixCodeProportionForLargeAlphabets.Profile) =>\n  ExactPrefixCodeProportionForLargeAlphabets.kraft b L ≤ 1"
+    },
+    {
+      "kind": "def",
+      "name": "ExactPrefixCodeProportionForLargeAlphabets.Code",
+      "type": "ℕ → ExactPrefixCodeProportionForLargeAlphabets.Profile → Type",
+      "value": "fun (b : ℕ) (L : ExactPrefixCodeProportionForLargeAlphabets.Profile) =>\n  (i : Fin ↑L.size) → { w : List (Fin b) // w.length = ↑(L.length i) }",
+      "value_typed": "fun (b : ℕ) (L : ExactPrefixCodeProportionForLargeAlphabets.Profile) =>\n  (i : Fin (↑L.size : ℕ)) → { w : List (Fin b) // w.length = (↑(L.length i) : ℕ) }"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "size",
+              "type": "ℕ+"
+            },
+            {
+              "binder": "explicit",
+              "name": "length",
+              "type": "Fin ↑size → ℕ+",
+              "type_typed": "Fin (↑size : ℕ) → ℕ+"
+            }
+          ],
+          "name": "ExactPrefixCodeProportionForLargeAlphabets.Profile.mk",
+          "type": "(size : ℕ+) → (Fin ↑size → ℕ+) → ExactPrefixCodeProportionForLargeAlphabets.Profile"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "size",
+          "projection": "ExactPrefixCodeProportionForLargeAlphabets.Profile.size",
+          "type": "ℕ+"
+        },
+        {
+          "binder": "explicit",
+          "name": "length",
+          "projection": "ExactPrefixCodeProportionForLargeAlphabets.Profile.length",
+          "type": "Fin ↑size → ℕ+",
+          "type_typed": "Fin (↑size : ℕ) → ℕ+"
+        }
+      ],
+      "kind": "structure",
+      "name": "ExactPrefixCodeProportionForLargeAlphabets.Profile",
+      "type": "Type"
+    },
+    {
+      "kind": "def",
+      "name": "ExactPrefixCodeProportionForLargeAlphabets.indexMin",
+      "type": "ℕ → (ℕ+ → ℝ) → ℝ",
+      "value": "fun (m : ℕ) (f : ℕ+ → ℝ) => sInf {x : ℝ | ∃ (j : ℕ+), ↑j < m ∧ x = f j}",
+      "value_typed": "fun (m : ℕ) (f : ℕ+ → ℝ) => sInf {x : ℝ | ∃ (j : ℕ+), (↑j : ℕ) < m ∧ x = f j}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "ExactPrefixCodeProportionForLargeAlphabets.kraft",
+      "type": "ℕ → ExactPrefixCodeProportionForLargeAlphabets.Profile → ℝ",
+      "value": "fun (b : ℕ) (L : ExactPrefixCodeProportionForLargeAlphabets.Profile) => ∑ i : Fin ↑L.size, 1 / ↑b ^ ↑(L.length i)",
+      "value_typed": "fun (b : ℕ) (L : ExactPrefixCodeProportionForLargeAlphabets.Profile) =>\n  ∑ i : Fin (↑L.size : ℕ), 1 / (↑b : ℝ) ^ (↑(L.length i) : ℕ)"
+    },
+    {
+      "kind": "def",
+      "name": "ExactPrefixCodeProportionForLargeAlphabets.prefixCodes",
+      "type": "(b : ℕ) →\n  (L : ExactPrefixCodeProportionForLargeAlphabets.Profile) → Set (ExactPrefixCodeProportionForLargeAlphabets.Code b L)",
+      "value": "fun (b : ℕ) (L : ExactPrefixCodeProportionForLargeAlphabets.Profile) =>\n  {c : ExactPrefixCodeProportionForLargeAlphabets.Code b L |\n    ∀ (i j : Fin ↑L.size), (∃ (suffix : List (Fin b)), ↑(c i) ++ suffix = ↑(c j)) → i = j}",
+      "value_typed": "fun (b : ℕ) (L : ExactPrefixCodeProportionForLargeAlphabets.Profile) =>\n  {c : ExactPrefixCodeProportionForLargeAlphabets.Code b L |\n    ∀ (i j : Fin (↑L.size : ℕ)),\n      (∃ (suffix : List (Fin b)), (↑(c i) : List (Fin b)) ++ suffix = (↑(c j) : List (Fin b))) → i = j}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "ExactPrefixCodeProportionForLargeAlphabets.printedMinimum",
+      "type": "ℕ → ℕ → ℝ",
+      "value": "fun (b m : ℕ) => ExactPrefixCodeProportionForLargeAlphabets.indexMin m fun (j : ℕ+) => (1 - ↑↑j / ↑b) ^ (m - ↑j)",
+      "value_typed": "fun (b m : ℕ) =>\n  ExactPrefixCodeProportionForLargeAlphabets.indexMin m fun (j : ℕ+) =>\n    (1 - (↑(↑j : ℕ) : ℝ) / (↑b : ℝ)) ^ (m - (↑j : ℕ))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "ExactPrefixCodeProportionForLargeAlphabets.rho",
+      "type": "ℕ → ExactPrefixCodeProportionForLargeAlphabets.Profile → ℝ",
+      "value": "fun (b : ℕ) (L : ExactPrefixCodeProportionForLargeAlphabets.Profile) =>\n  ↑(ExactPrefixCodeProportionForLargeAlphabets.prefixCodes b L).ncard /\n    ↑(ExactPrefixCodeProportionForLargeAlphabets.udCodes b L).ncard",
+      "value_typed": "fun (b : ℕ) (L : ExactPrefixCodeProportionForLargeAlphabets.Profile) =>\n  (↑(ExactPrefixCodeProportionForLargeAlphabets.prefixCodes b L).ncard : ℝ) /\n    (↑(ExactPrefixCodeProportionForLargeAlphabets.udCodes b L).ncard : ℝ)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "ExactPrefixCodeProportionForLargeAlphabets.slack",
+      "type": "ℕ → ℕ → ℝ",
+      "value": "fun (b i : ℕ) =>\n  have q := i / (b - 1);\n  have r := i % (b - 1);\n  (↑b - ↑r) / ↑b ^ (q + 1)",
+      "value_typed": "fun (b i : ℕ) =>\n  have q := i / (b - 1);\n  have r := i % (b - 1);\n  ((↑b : ℝ) - (↑r : ℝ)) / (↑b : ℝ) ^ (q + 1)"
+    },
+    {
+      "equations": [
+        {
+          "name": "ExactPrefixCodeProportionForLargeAlphabets.staircaseCount.eq_1",
+          "statement": "∀ (j : ℕ+), ExactPrefixCodeProportionForLargeAlphabets.staircaseCount j = (ExactPrefixCodeProportionForLargeAlphabets.udCodes 2 { size := j, length := fun (i : Fin (↑j : ℕ)) => ⟨(↑i : ℕ) + 1, ⋯⟩ }).ncard"
+        }
+      ],
+      "kind": "def",
+      "name": "ExactPrefixCodeProportionForLargeAlphabets.staircaseCount",
+      "type": "ℕ+ → ℕ",
+      "value": "fun (j : ℕ+) =>\n  (ExactPrefixCodeProportionForLargeAlphabets.udCodes 2 { size := j, length := fun (i : Fin ↑j) => ⟨↑i + 1, ⋯⟩ }).ncard",
+      "value_typed": "fun (j : ℕ+) =>\n  (ExactPrefixCodeProportionForLargeAlphabets.udCodes 2\n      { size := j, length := fun (i : Fin (↑j : ℕ)) => ⟨(↑i : ℕ) + 1, ⋯⟩ }).ncard"
+    },
+    {
+      "kind": "def",
+      "name": "ExactPrefixCodeProportionForLargeAlphabets.udCodes",
+      "type": "(b : ℕ) →\n  (L : ExactPrefixCodeProportionForLargeAlphabets.Profile) → Set (ExactPrefixCodeProportionForLargeAlphabets.Code b L)",
+      "value": "fun (b : ℕ) (L : ExactPrefixCodeProportionForLargeAlphabets.Profile) =>\n  {c : ExactPrefixCodeProportionForLargeAlphabets.Code b L |\n    Function.Injective fun (indices : List (Fin ↑L.size)) => List.flatMap (fun (i : Fin ↑L.size) => ↑(c i)) indices}",
+      "value_typed": "fun (b : ℕ) (L : ExactPrefixCodeProportionForLargeAlphabets.Profile) =>\n  {c : ExactPrefixCodeProportionForLargeAlphabets.Code b L |\n    Function.Injective fun (indices : List (Fin (↑L.size : ℕ))) =>\n      List.flatMap (fun (i : Fin (↑L.size : ℕ)) => (↑(c i) : List (Fin b))) indices}"
+    },
+    {
+      "kind": "def",
+      "name": "ExactPrefixCodeProportionForLargeAlphabets.xi",
+      "type": "ℕ → ℕ → ℝ",
+      "value": "fun (b m : ℕ) =>\n  sInf\n    {x : ℝ |\n      ∃ (L : ExactPrefixCodeProportionForLargeAlphabets.Profile),\n        ↑L.size = m ∧\n          ExactPrefixCodeProportionForLargeAlphabets.Admissible b L ∧\n            x = ExactPrefixCodeProportionForLargeAlphabets.rho b L}",
+      "value_typed": "fun (b m : ℕ) =>\n  sInf\n    {x : ℝ |\n      ∃ (L : ExactPrefixCodeProportionForLargeAlphabets.Profile),\n        (↑L.size : ℕ) = m ∧\n          ExactPrefixCodeProportionForLargeAlphabets.Admissible b L ∧\n            x = ExactPrefixCodeProportionForLargeAlphabets.rho b L}"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "ExactPrefixCodeProportionForLargeAlphabets.indexMin",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ExactPrefixCodeProportionForLargeAlphabets.kraft",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ExactPrefixCodeProportionForLargeAlphabets.printedMinimum",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ExactPrefixCodeProportionForLargeAlphabets.printedMinimum",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ExactPrefixCodeProportionForLargeAlphabets.propositionS_sign",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ExactPrefixCodeProportionForLargeAlphabets.rho",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ExactPrefixCodeProportionForLargeAlphabets.rho",
+      "details": [
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ExactPrefixCodeProportionForLargeAlphabets.slack",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ExactPrefixCodeProportionForLargeAlphabets.slack",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "ExactPrefixCodeProportionForLargeAlphabets.slack",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ExactPrefixCodeProportionForLargeAlphabets.staircaseCount",
+      "details": [
+        "Set.ncard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ExactPrefixCodeProportionForLargeAlphabets.theoremB",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ExactPrefixCodeProportionForLargeAlphabets.theoremFour_bounds",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ExactPrefixCodeProportionForLargeAlphabets.theoremFour_bounds",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ExactPrefixCodeProportionForLargeAlphabets.theoremFour_factorial",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ExactPrefixCodeProportionForLargeAlphabets.theoremR",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ExactPrefixCodeProportionForLargeAlphabets.theoremSix",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ExactPrefixCodeProportionForLargeAlphabets.theoremSix",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ExactPrefixCodeProportionForLargeAlphabets.xi",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "ourotrix-fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "ExactPrefixCodeProportionForLargeAlphabets.Spec",
+  "theorems": [
+    {
+      "name": "ExactPrefixCodeProportionForLargeAlphabets.admissibility_iffs",
+      "statement": "∀ {b : ℕ}, 2 ≤ b → ∀ (L : ExactPrefixCodeProportionForLargeAlphabets.Profile), ((ExactPrefixCodeProportionForLargeAlphabets.udCodes b L).Nonempty ↔ (ExactPrefixCodeProportionForLargeAlphabets.prefixCodes b L).Nonempty) ∧ ((ExactPrefixCodeProportionForLargeAlphabets.prefixCodes b L).Nonempty ↔ ExactPrefixCodeProportionForLargeAlphabets.Admissible b L)",
+      "statement_sha256": "806a4766da4016c28b95e17859e161367b59dd2a046bb71d6ebca75e806e96a9"
+    },
+    {
+      "name": "ExactPrefixCodeProportionForLargeAlphabets.prefixCodes_subset_udCodes",
+      "statement": "∀ {b : ℕ}, 2 ≤ b → ∀ (L : ExactPrefixCodeProportionForLargeAlphabets.Profile), ExactPrefixCodeProportionForLargeAlphabets.prefixCodes b L ⊆ ExactPrefixCodeProportionForLargeAlphabets.udCodes b L",
+      "statement_sha256": "028dbc26572622d302bb03d36446469b090f916d365ff0465b103355941ab37f"
+    },
+    {
+      "name": "ExactPrefixCodeProportionForLargeAlphabets.propositionS_iff",
+      "statement": "∀ {b m : ℕ}, 2 ≤ m → 2 ≤ b → (ExactPrefixCodeProportionForLargeAlphabets.xi b m = ExactPrefixCodeProportionForLargeAlphabets.printedMinimum b m ↔ m ≤ b)",
+      "statement_sha256": "59bdfcb2384d27c7a0ce0074428bcd7a3c64a6ee3357b2c2cf4b67c351027eca"
+    },
+    {
+      "name": "ExactPrefixCodeProportionForLargeAlphabets.propositionS_sign",
+      "statement": "∀ {b m : ℕ}, 3 ≤ m → 2 ≤ b → b ≤ m - 1 → ExactPrefixCodeProportionForLargeAlphabets.printedMinimum b m ≤ 0 ∧ 0 < ExactPrefixCodeProportionForLargeAlphabets.xi b m",
+      "statement_sha256": "dd39097a24b1d41cee70a0acc7baa6c28fc6923d80265f46d2b2b6951e573f03"
+    },
+    {
+      "name": "ExactPrefixCodeProportionForLargeAlphabets.theoremA",
+      "statement": "∀ {b m : ℕ}, 2 ≤ m → m ≤ b → ExactPrefixCodeProportionForLargeAlphabets.xi b m = ExactPrefixCodeProportionForLargeAlphabets.printedMinimum b m",
+      "statement_sha256": "2cd6ee3ea1bfda6244ff9f97eee62c0ddf444986c53e7c1d8e99c8ec67cc630e"
+    },
+    {
+      "name": "ExactPrefixCodeProportionForLargeAlphabets.theoremB",
+      "statement": "ExactPrefixCodeProportionForLargeAlphabets.xi 2 5 = 1 / 160",
+      "statement_sha256": "a81a47d7d196b90df2697a315d15708cdf5349e01f5c53842ae060e698b2c438"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ExactPrefixCodeProportionForLargeAlphabets.theoremFour_bounds",
+      "statement": "∀ {m : ℕ},\n  2 ≤ m →\n    have M := ExactPrefixCodeProportionForLargeAlphabets.indexMin m fun (j : ℕ+) => 1 / 2 ^ (↑j * (m - 1 - ↑j)) / ↑(ExactPrefixCodeProportionForLargeAlphabets.staircaseCount j);\n    1 / 2 ^ (m * (m - 1) / 2) ≤ ExactPrefixCodeProportionForLargeAlphabets.xi 2 m ∧ ExactPrefixCodeProportionForLargeAlphabets.xi 2 m ≤ M ∧ M ≤ 1 / 2 ^ (m ^ 2 / 4)",
+      "statement_sha256": "daa817480eb2d16b13e7c195f3ec3222f2c813d93a15c1f4b24a69a723dac442",
+      "statement_typed": "∀ {m : ℕ},\n  2 ≤ m →\n    have M := ExactPrefixCodeProportionForLargeAlphabets.indexMin m fun (j : ℕ+) => 1 / 2 ^ ((↑j : ℕ) * (m - 1 - (↑j : ℕ))) / (↑(ExactPrefixCodeProportionForLargeAlphabets.staircaseCount j) : ℝ);\n    1 / 2 ^ (m * (m - 1) / 2) ≤ ExactPrefixCodeProportionForLargeAlphabets.xi 2 m ∧ ExactPrefixCodeProportionForLargeAlphabets.xi 2 m ≤ M ∧ M ≤ 1 / 2 ^ (m ^ 2 / 4)"
+    },
+    {
+      "name": "ExactPrefixCodeProportionForLargeAlphabets.theoremFour_count",
+      "statement": "∀ (j : ℕ+), 2 ^ ↑j ≤ ExactPrefixCodeProportionForLargeAlphabets.staircaseCount j",
+      "statement_sha256": "3e00c97b3b457fa6fa0084270e14264817b019e91869c742a7443abafadc4149",
+      "statement_typed": "∀ (j : ℕ+), 2 ^ (↑j : ℕ) ≤ ExactPrefixCodeProportionForLargeAlphabets.staircaseCount j"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ExactPrefixCodeProportionForLargeAlphabets.theoremFour_factorial",
+      "statement": "∀ {m : ℕ}, 5 ≤ m → ExactPrefixCodeProportionForLargeAlphabets.xi 2 m < 1 / ↑m.factorial",
+      "statement_sha256": "6b5cb31c6ab33ef2e0bcedf87999eed13ea13429e038a1bfe76d69862bec9c0e",
+      "statement_typed": "∀ {m : ℕ}, 5 ≤ m → ExactPrefixCodeProportionForLargeAlphabets.xi 2 m < 1 / (↑m.factorial : ℝ)"
+    },
+    {
+      "name": "ExactPrefixCodeProportionForLargeAlphabets.theoremOne",
+      "statement": "∀ {b t : ℕ}, 2 ≤ b → ∀ (P : ExactPrefixCodeProportionForLargeAlphabets.Profile), ExactPrefixCodeProportionForLargeAlphabets.kraft b P < 1 → 1 ≤ t → ExactPrefixCodeProportionForLargeAlphabets.xi b (↑P.size + t) ≤ (1 - ExactPrefixCodeProportionForLargeAlphabets.kraft b P) ^ t * ExactPrefixCodeProportionForLargeAlphabets.rho b P",
+      "statement_sha256": "be76ad3f21525f591faf2f07a34b0ad725ccf4a992aa4a50fe0754cb4929b041",
+      "statement_typed": "∀ {b t : ℕ}, 2 ≤ b → ∀ (P : ExactPrefixCodeProportionForLargeAlphabets.Profile), ExactPrefixCodeProportionForLargeAlphabets.kraft b P < 1 → 1 ≤ t → ExactPrefixCodeProportionForLargeAlphabets.xi b ((↑P.size : ℕ) + t) ≤ (1 - ExactPrefixCodeProportionForLargeAlphabets.kraft b P) ^ t * ExactPrefixCodeProportionForLargeAlphabets.rho b P"
+    },
+    {
+      "name": "ExactPrefixCodeProportionForLargeAlphabets.theoremR",
+      "statement": "∀ {b m : ℕ}, 2 ≤ b → 1 ≤ m → ExactPrefixCodeProportionForLargeAlphabets.xi b (m + 1) = sInf {x : ℝ | ∃ (L : ExactPrefixCodeProportionForLargeAlphabets.Profile), ↑L.size = m ∧ ExactPrefixCodeProportionForLargeAlphabets.kraft b L < 1 ∧ x = (1 - ExactPrefixCodeProportionForLargeAlphabets.kraft b L) * ExactPrefixCodeProportionForLargeAlphabets.rho b L}",
+      "statement_sha256": "a0169c3936c05e83041d263580cc2db092edbe76ae69e5b4eb25a2f32fb815a2",
+      "statement_typed": "∀ {b m : ℕ}, 2 ≤ b → 1 ≤ m → ExactPrefixCodeProportionForLargeAlphabets.xi b (m + 1) = sInf {x : ℝ | ∃ (L : ExactPrefixCodeProportionForLargeAlphabets.Profile), (↑L.size : ℕ) = m ∧ ExactPrefixCodeProportionForLargeAlphabets.kraft b L < 1 ∧ x = (1 - ExactPrefixCodeProportionForLargeAlphabets.kraft b L) * ExactPrefixCodeProportionForLargeAlphabets.rho b L}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ExactPrefixCodeProportionForLargeAlphabets.theoremSix",
+      "statement": "∀ {b m : ℕ}, 2 ≤ b → 1 ≤ m → ∀ (k : ℕ), (b - 1) * k < m → ∏ i ∈ Finset.range (m - 1), ExactPrefixCodeProportionForLargeAlphabets.slack b (i + 1) ≤ ExactPrefixCodeProportionForLargeAlphabets.xi b m ∧ ExactPrefixCodeProportionForLargeAlphabets.xi b m ≤ 1 / ↑b ^ (k * (m - (b - 1) * k))",
+      "statement_sha256": "5d40023e54e3362a6871ecd4ff9e2f1eaf171ced1399e36f09250c0895104107",
+      "statement_typed": "∀ {b m : ℕ}, 2 ≤ b → 1 ≤ m → ∀ (k : ℕ), (b - 1) * k < m → ∏ i ∈ Finset.range (m - 1), ExactPrefixCodeProportionForLargeAlphabets.slack b (i + 1) ≤ ExactPrefixCodeProportionForLargeAlphabets.xi b m ∧ ExactPrefixCodeProportionForLargeAlphabets.xi b m ≤ 1 / (↑b : ℝ) ^ (k * (m - (b - 1) * k))"
+    }
+  ]
+}

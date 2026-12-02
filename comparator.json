@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ExactPrefixCodeProportionForLargeAlphabets.prefixCodes_subset_udCodes",
+    "ExactPrefixCodeProportionForLargeAlphabets.admissibility_iffs",
+    "ExactPrefixCodeProportionForLargeAlphabets.theoremA",
+    "ExactPrefixCodeProportionForLargeAlphabets.propositionS_sign",
+    "ExactPrefixCodeProportionForLargeAlphabets.propositionS_iff",
+    "ExactPrefixCodeProportionForLargeAlphabets.theoremB",
+    "ExactPrefixCodeProportionForLargeAlphabets.theoremR",
+    "ExactPrefixCodeProportionForLargeAlphabets.theoremOne",
+    "ExactPrefixCodeProportionForLargeAlphabets.theoremFour_count",
+    "ExactPrefixCodeProportionForLargeAlphabets.theoremFour_bounds",
+    "ExactPrefixCodeProportionForLargeAlphabets.theoremFour_factorial",
+    "ExactPrefixCodeProportionForLargeAlphabets.theoremSix"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

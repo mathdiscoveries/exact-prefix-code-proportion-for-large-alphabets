@@ -1,0 +1,28 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Exact infimum of the prefix-code proportion for alphabets with at least as many letters as words, and for five binary words",
+  "description": "Lean 4 + Mathlib formalization (exact-prefix-code-proportion-for-large-alphabets; zero sorry, zero native_decide, standard axioms only). AI-assisted proof and Lean 4 formalization. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/exact-prefix-code-proportion-for-large-alphabets",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "combinatorics"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/exact-prefix-code-proportion-for-large-alphabets",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    }
+  ],
+  "notes": "Unrefereed AI-assisted Lean 4 formalization. No human mathematician has yet refereed the proof."
+}

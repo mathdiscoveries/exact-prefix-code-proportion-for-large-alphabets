@@ -1,0 +1,521 @@
+{
+  "schema_version": 2,
+  "target": "ExactPrefixCodeProportionForLargeAlphabets",
+  "pinned_commit": "169d944",
+  "spec_commit": "d765446",
+  "sources_sha256": "41481416840f036e3b3c5012ce8ba8323bb55bf4701825e56122af760fc9adbb",
+  "packet_sha256": "6fff3c1c273a5c9112e074f00568fc1399496d4c40f7ac94839b0da7d082f1bb",
+  "first_reading_sha256": "32a749705cd4faabde4edb8973bbffaac601e293b6d228adc40dd4e502089569",
+  "spec_author": {
+    "model": "gpt-6.2-astra",
+    "family": "openai"
+  },
+  "auditors": [
+    {
+      "seat": "lean-auditor-blind",
+      "model": "gemini-4-neon-xhigh",
+      "family": "google",
+      "verdict": "PASS",
+      "blocking_reds": 0,
+      "first_reading_sha256": "32a749705cd4faabde4edb8973bbffaac601e293b6d228adc40dd4e502089569"
+    }
+  ],
+  "scope": {
+    "mathematical_claim": "settles Woryna's exact-value question for b >= m (all m >= 2) and for (b,m) = (2,5)",
+    "prohibited_overclaim": "settles Woryna's question",
+    "covered_claims": [
+      "C1 (Theorem A: exact value of xi_{b,m} for m >= 2 and b >= m)",
+      "C2 (Proposition S sentence 1: printed minimum <= 0 < xi_{b,m} for m >= 3 and 2 <= b <= m - 1)",
+      "C3 (Proposition S sentence 2: printed formula holds iff b >= m for m >= 2, b >= 2)",
+      "C4 (Theorem B: xi_{2,5} = 1/160)",
+      "C5 (Theorem R: longest-word reduction for b >= 2, m >= 1)",
+      "C6 (Theorem 1: core bound for nonempty profile P with K_b(P) < 1 and t >= 1)",
+      "C7 (Theorem 4: binary staircase UD count S_j >= 2^j for all j >= 1)",
+      "C8 (Theorem 4: two-sided binary bounds for all m >= 2)",
+      "C9 (Theorem 4: xi_{2,m} < 1/m! for all m >= 5)",
+      "C10 (Theorem 6: general slack-product lower bound and comb upper bound for b >= 2, m >= 1, (b-1)k < m)",
+      "C11 (Definitions: PR_b(L) subseteq UD_b(L) for b >= 2)",
+      "C12 (Definitions: Kraft-McMillan nonemptiness equivalences for b >= 2)"
+    ],
+    "not_covered": [
+      "U1: Freeze record, source file paths/hashes, and change log (record keeping).",
+      "U2: Woryna 2018 (arXiv:1804.02531) citation and notation correspondence n = b (literature identification).",
+      "U3: Prose remark that codes are sequences, not sets (built structurally into Code b L).",
+      "U4: Parenthetical remark that equal words at different indices are excluded from prefix codes (direct consequence of prefixCodes, tested in Sanity.lean as codeEqual_not_prefix and stated in SpecBlind.lean as isPrefixCode_injective).",
+      "U5: Literature attribution 'By Kraft-McMillan' for C12.",
+      "U6: Heading gloss '(the printed formula stops at b = m)' for Proposition S (content in C2, C3).",
+      "U7: Discourse connective 'So' indicating C3 follows from C1 and C2 (proof method).",
+      "U8: Section status heading 'Supporting statements (proved, not headline)'.",
+      "U9: Identification of Theorem R with Theorem B of the sibling four-word pod and attribution to explore-inventor (GPT).",
+      "U10: Excluded Theorem 3 computed cells xi_{2,6}..xi_{2,10} (no second check, never headline).",
+      "U11: Excluded Conjecture C (comb cores).",
+      "U12: Excluded Remarks (a)-(b) of section 8 and the b = m - 1 addendum.",
+      "U13: Scope disclaimer: no value claimed for b < m except (2,5); no attainment, non-attainment, or uniqueness claim.",
+      "U14: Quotation of Woryna 2018, p. 5 (section 1) stating xi_{n,m} is open for n >= 2, m >= 3.",
+      "U15: Wording ceiling linking C1 and C4 to Woryna's printed question.",
+      "U16: Literature status of b < m cells ((2,3), (2,4), (3,4), (2,5)).",
+      "U17: Literature status of previously known b >= m values (m = 2, 3, 4).",
+      "U18: Explicit check of Theorem A specializations at m = 2, 3, 4 (instances of C1).",
+      "U19: Credits to Woryna 2018 Corollary 5, Formula (3), Proposition 1, and Theorem 2.",
+      "U20: Credit to Woryna 2018 Theorem 4 for the j = m - 1 bound 1 - (m-1)/n (amended by errata E1: 'from the same profiles').",
+      "U21: Credit to Woryna 2020 (arXiv:2005.00301) for m = 3.",
+      "U22: Citation of Xu, Zheng, Tian, Chen, DCC 91 (2023) for |UD| <= |injective codes|.",
+      "U23: Literature attribution of Lemma 2 to Schutzenberger-Marcus 1959 Theorem IV and Ehrenfeucht-Rozenberg 1986 Claim 1.",
+      "U24: Proof-method remark relaxing 'unbordered' to 'no border of length at least k'.",
+      "U25: Literature search status for Berstel-Perrin-Reutenauer and Restivo 1981.",
+      "U26: Attribution disclaimer for the marked-word device and 'factor of C*'.",
+      "U27: Open literature checks (third Google Scholar citer of Woryna 2018; OpenAlex).",
+      "Errata-only notes (errata.md): E1 attribution breakdown and hand proof on where the minimum over j sits; E2 citation of Woryna 2017 (Discrete Math. 340, arXiv:1608.08381v1) formulas (11)-(12). Neither erratum changes any statement, quantifier, or constant in C1-C12."
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "C1",
+      "is_main": true,
+      "informal_statement": "For every m >= 2 and every b >= m, xi_{b,m} = min_{1 <= j <= m-1} (1 - j/b)^{m-j}.",
+      "lean_theorem": "ExactPrefixCodeProportionForLargeAlphabets.theoremA",
+      "blind_theorem": "PrefixCodeProportion.theoremA",
+      "equiv_bridge": "ExactPrefixCodeProportionForLargeAlphabets.SpecEquiv.theoremA_iff",
+      "lean_statement_sha256": "2cd6ee3ea1bfda6244ff9f97eee62c0ddf444986c53e7c1d8e99c8ec67cc630e",
+      "nonvacuous_witness": "ExactPrefixCodeProportionForLargeAlphabets.theoremA_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact match to Theorem A. Under 2 <= m <= b, both xi b m (real GLB over admissible m-word profiles) and printedMinimum b m (finite nonempty minimum over 1 <= j <= m - 1) are genuine infimum/minimum without sInf junk values, division by zero, or natural subtraction underflow."
+    },
+    {
+      "claim_id": "C2",
+      "is_main": true,
+      "informal_statement": "For m >= 3 and 2 <= b <= m - 1, min_{1 <= j <= m-1} (1 - j/b)^{m-j} <= 0 < xi_{b,m}.",
+      "lean_theorem": "ExactPrefixCodeProportionForLargeAlphabets.propositionS_sign",
+      "blind_theorem": "PrefixCodeProportion.propositionS_below_threshold",
+      "equiv_bridge": "ExactPrefixCodeProportionForLargeAlphabets.SpecEquiv.propositionS_sign_iff",
+      "lean_statement_sha256": "dd39097a24b1d41cee70a0acc7baa6c28fc6923d80265f46d2b2b6951e573f03",
+      "nonvacuous_witness": "ExactPrefixCodeProportionForLargeAlphabets.propositionS_sign_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact match to Proposition S sentence 1. Natural subtraction m - 1 in hypothesis b <= m - 1 is exact under 3 <= m; base subtraction 1 - j/b in printedMinimum is in R so j > b yields genuinely negative bases and j = b yields 0^(m-b) = 0."
+    },
+    {
+      "claim_id": "C3",
+      "is_main": true,
+      "informal_statement": "So for m >= 2 and b >= 2 the formula of Theorem A, with the minimum over 1 <= j <= m - 1 as printed, holds if and only if b >= m.",
+      "lean_theorem": "ExactPrefixCodeProportionForLargeAlphabets.propositionS_iff",
+      "blind_theorem": "PrefixCodeProportion.propositionS_iff",
+      "equiv_bridge": "ExactPrefixCodeProportionForLargeAlphabets.SpecEquiv.propositionS_iff_iff",
+      "lean_statement_sha256": "59bdfcb2384d27c7a0ce0074428bcd7a3c64a6ee3357b2c2cf4b67c351027eca",
+      "nonvacuous_witness": "ExactPrefixCodeProportionForLargeAlphabets.propositionS_iff_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact match to the mathematical biconditional of Proposition S sentence 2 for every (b, m) with 2 <= m and 2 <= b. The discourse word 'So' (derivation from C1 and C2) is a proof-method remark (U7), not a missing mathematical claim."
+    },
+    {
+      "claim_id": "C4",
+      "is_main": true,
+      "informal_statement": "xi_{2,5} = 1/160.",
+      "lean_theorem": "ExactPrefixCodeProportionForLargeAlphabets.theoremB",
+      "blind_theorem": "PrefixCodeProportion.theoremB",
+      "equiv_bridge": "ExactPrefixCodeProportionForLargeAlphabets.SpecEquiv.theoremB_iff",
+      "lean_statement_sha256": "a81a47d7d196b90df2697a315d15708cdf5349e01f5c53842ae060e698b2c438",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact match to Theorem B. Zero leading binders (no nonvacuous_witness required); closed real equality xi 2 5 = 1 / 160."
+    },
+    {
+      "claim_id": "C5",
+      "is_main": false,
+      "informal_statement": "For b >= 2 and m >= 1, xi_{b,m+1} = inf { (1 - K_b(L)) rho_b(L) : |L| = m, K_b(L) < 1 }.",
+      "lean_theorem": "ExactPrefixCodeProportionForLargeAlphabets.theoremR",
+      "blind_theorem": "PrefixCodeProportion.theoremR",
+      "equiv_bridge": "ExactPrefixCodeProportionForLargeAlphabets.SpecEquiv.theoremR_iff",
+      "lean_statement_sha256": "a0169c3936c05e83041d263580cc2db092edbe76ae69e5b4eb25a2f32fb815a2",
+      "nonvacuous_witness": "ExactPrefixCodeProportionForLargeAlphabets.theoremR_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact match to Theorem R. Under 2 <= b and 1 <= m, both LHS xi b (m + 1) and RHS sInf range over nonempty sets bounded below by 0, and kraft b L < 1 guarantees Admissible b L so rho b L has positive denominator."
+    },
+    {
+      "claim_id": "C6",
+      "is_main": false,
+      "informal_statement": "If P is a nonempty profile with K_b(P) < 1 and t >= 1, then xi_{b,|P|+t} <= (1 - K_b(P))^t rho_b(P).",
+      "lean_theorem": "ExactPrefixCodeProportionForLargeAlphabets.theoremOne",
+      "blind_theorem": "PrefixCodeProportion.theorem1",
+      "equiv_bridge": "ExactPrefixCodeProportionForLargeAlphabets.SpecEquiv.theoremOne_iff",
+      "lean_statement_sha256": "be76ad3f21525f591faf2f07a34b0ad725ccf4a992aa4a50fe0754cb4929b041",
+      "nonvacuous_witness": "ExactPrefixCodeProportionForLargeAlphabets.theoremOne_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact match to Theorem 1. P : Profile enforces nonemptiness (P.size : N+); 2 <= b is made explicit from theorem.md Definitions."
+    },
+    {
+      "claim_id": "C7",
+      "is_main": false,
+      "informal_statement": "With S_j = |UD_2((1,2,...,j))| >= 2^j",
+      "lean_theorem": "ExactPrefixCodeProportionForLargeAlphabets.theoremFour_count",
+      "blind_theorem": "PrefixCodeProportion.theorem4_staircase_card_ge",
+      "equiv_bridge": "ExactPrefixCodeProportionForLargeAlphabets.SpecEquiv.theoremFour_count_iff",
+      "lean_statement_sha256": "3e00c97b3b457fa6fa0084270e14264817b019e91869c742a7443abafadc4149",
+      "nonvacuous_witness": "ExactPrefixCodeProportionForLargeAlphabets.theoremFour_count_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact match to the staircase cardinality lower bound in Theorem 4. Quantifies over all j : N+ (j >= 1), matching the range 1 <= j < m across all m >= 2."
+    },
+    {
+      "claim_id": "C8",
+      "is_main": false,
+      "informal_statement": "for every m >= 2, 2^{-m(m-1)/2} <= xi_{2,m} <= min_{1<=j<m} 2^{-j(m-1-j)}/S_j <= 2^{-floor(m^2/4)}",
+      "lean_theorem": "ExactPrefixCodeProportionForLargeAlphabets.theoremFour_bounds",
+      "blind_theorem": "PrefixCodeProportion.theorem4_bounds",
+      "equiv_bridge": "ExactPrefixCodeProportionForLargeAlphabets.SpecEquiv.theoremFour_bounds_iff",
+      "lean_statement_sha256": "daa817480eb2d16b13e7c195f3ec3222f2c813d93a15c1f4b24a69a723dac442",
+      "nonvacuous_witness": "ExactPrefixCodeProportionForLargeAlphabets.theoremFour_bounds_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact match to the three inequalities of Theorem 4. Natural division m*(m-1)/2 is exact (m*(m-1) even), m^2/4 is exact floor(m^2/4), m - 1 - j never truncates for 1 <= j < m, and left-associative real division matches 2^{-j(m-1-j)} / S_j."
+    },
+    {
+      "claim_id": "C9",
+      "is_main": false,
+      "informal_statement": "xi_{2,m} < 1/m! for every m >= 5.",
+      "lean_theorem": "ExactPrefixCodeProportionForLargeAlphabets.theoremFour_factorial",
+      "blind_theorem": "PrefixCodeProportion.theorem4_lt_inv_factorial",
+      "equiv_bridge": "ExactPrefixCodeProportionForLargeAlphabets.SpecEquiv.theoremFour_factorial_iff",
+      "lean_statement_sha256": "6b5cb31c6ab33ef2e0bcedf87999eed13ea13429e038a1bfe76d69862bec9c0e",
+      "nonvacuous_witness": "ExactPrefixCodeProportionForLargeAlphabets.theoremFour_factorial_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact match to the strict factorial upper bound of Theorem 4 for all m >= 5."
+    },
+    {
+      "claim_id": "C10",
+      "is_main": false,
+      "informal_statement": "prod_{i=1}^{m-1} s_{b,i} <= xi_{b,m} <= b^{-k(m-(b-1)k)} for every k >= 0 with (b-1)k < m, where s_{b,i} = (b - r)/b^{q+1} for i = q(b-1) + r, 0 <= r < b-1.",
+      "lean_theorem": "ExactPrefixCodeProportionForLargeAlphabets.theoremSix",
+      "blind_theorem": [
+        "PrefixCodeProportion.theorem6_lower",
+        "PrefixCodeProportion.theorem6_upper"
+      ],
+      "equiv_bridge": [
+        "ExactPrefixCodeProportionForLargeAlphabets.SpecEquiv.theoremSix_iff",
+        "ExactPrefixCodeProportionForLargeAlphabets.SpecEquiv.theoremSix_to_lower",
+        "ExactPrefixCodeProportionForLargeAlphabets.SpecEquiv.theoremSix_to_upper"
+      ],
+      "lean_statement_sha256": "5d40023e54e3362a6871ecd4ff9e2f1eaf171ced1399e36f09250c0895104107",
+      "nonvacuous_witness": "ExactPrefixCodeProportionForLargeAlphabets.theoremSix_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact match to Theorem 6 for all b >= 2, m >= 1, and k >= 0 with (b - 1) * k < m. Finset.range (m - 1) shifted by i + 1 matches prod_{i=1}^{m-1} (empty product 1 at m = 1). Bundling the k-free lower bound under k is logically equivalent since k = 0 always satisfies (b - 1) * 0 < m for m >= 1 (proved in SpecEquiv.theoremSix_iff)."
+    },
+    {
+      "claim_id": "C11",
+      "is_main": false,
+      "informal_statement": "PR_b(L) is contained in UD_b(L).",
+      "lean_theorem": "ExactPrefixCodeProportionForLargeAlphabets.prefixCodes_subset_udCodes",
+      "blind_theorem": "PrefixCodeProportion.prefixCodes_subset_udCodes",
+      "equiv_bridge": "ExactPrefixCodeProportionForLargeAlphabets.SpecEquiv.prefixCodes_subset_udCodes_iff",
+      "lean_statement_sha256": "028dbc26572622d302bb03d36446469b090f916d365ff0465b103355941ab37f",
+      "nonvacuous_witness": "ExactPrefixCodeProportionForLargeAlphabets.prefixCodes_subset_udCodes_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact match to the Definitions inclusion (2 <= b explicit from Definitions). Note: SpecEquiv also pairs this theorem as an unused premise in prefixCodes_subset_udCodes_to_isPrefixCode_injective to cover SpecBlind's extra Turn 2 lemma isPrefixCode_injective (U4)."
+    },
+    {
+      "claim_id": "C12",
+      "is_main": false,
+      "informal_statement": "By Kraft-McMillan UD_b(L) is nonempty iff PR_b(L) is nonempty iff K_b(L) <= 1.",
+      "lean_theorem": "ExactPrefixCodeProportionForLargeAlphabets.admissibility_iffs",
+      "blind_theorem": "PrefixCodeProportion.kraftMcMillan",
+      "equiv_bridge": "ExactPrefixCodeProportionForLargeAlphabets.SpecEquiv.admissibility_iffs_iff",
+      "lean_statement_sha256": "806a4766da4016c28b95e17859e161367b59dd2a046bb71d6ebca75e806e96a9",
+      "nonvacuous_witness": "ExactPrefixCodeProportionForLargeAlphabets.admissibility_iffs_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact match to the Kraft-McMillan admissibility equivalences in Definitions (2 <= b explicit from Definitions; 'By Kraft-McMillan' is literature attribution U5)."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "ExactPrefixCodeProportionForLargeAlphabets.indexMin",
+      "kind": "junk_value_api",
+      "justification": "InfSet.sInf on {x : R | exists j : N+, j < m and x = f j}. The set is always finite (hence bounded below), and every Spec theorem using indexMin (theoremA, propositionS_sign, propositionS_iff, theoremFour_bounds) assumes m >= 2, making the set nonempty so sInf equals the exact minimum and never returns the empty-set 0 junk value (verified in Sanity.lean by indexMin_two).",
+      "blocking": false
+    },
+    {
+      "declaration": "ExactPrefixCodeProportionForLargeAlphabets.kraft",
+      "kind": "division_operator",
+      "justification": "Real division 1 / (b : R) ^ (L.length i : N). Every Spec theorem invoking kraft, Admissible, or xi enforces 2 <= b, so the denominator is at least 2 > 0 and division by zero never occurs.",
+      "blocking": false
+    },
+    {
+      "declaration": "ExactPrefixCodeProportionForLargeAlphabets.printedMinimum",
+      "kind": "division_operator",
+      "justification": "Real division ((j : N) : R) / (b : R). Every Spec theorem invoking printedMinimum enforces 2 <= b, so the denominator is strictly positive.",
+      "blocking": false
+    },
+    {
+      "declaration": "ExactPrefixCodeProportionForLargeAlphabets.printedMinimum",
+      "kind": "nat_truncating_sub",
+      "justification": "Natural subtraction m - (j : N) in the exponent is evaluated inside indexMin m only for j : N+ with (j : N) < m, so m - (j : N) >= 1 and never truncates. Subtraction in the base 1 - j/b is in R and genuinely goes negative for j > b.",
+      "blocking": false
+    },
+    {
+      "declaration": "ExactPrefixCodeProportionForLargeAlphabets.propositionS_sign",
+      "kind": "nat_truncating_sub",
+      "justification": "Natural subtraction m - 1 in hypothesis b <= m - 1 is guarded by 3 <= m, so m - 1 >= 2 is exact and never truncates.",
+      "blocking": false
+    },
+    {
+      "declaration": "ExactPrefixCodeProportionForLargeAlphabets.rho",
+      "kind": "division_operator",
+      "justification": "Real division ((prefixCodes b L).ncard : R) / ((udCodes b L).ncard : R). Every Spec theorem using rho (directly or via xi) restricts to 2 <= b and Admissible b L (or kraft b L < 1), guaranteeing 0 < (udCodes b L).ncard by Kraft-McMillan and finiteness of Code b L (Sanity.lean: ncard_udCodes_pos).",
+      "blocking": false
+    },
+    {
+      "declaration": "ExactPrefixCodeProportionForLargeAlphabets.rho",
+      "kind": "junk_value_api",
+      "justification": "Set.ncard on prefixCodes b L and udCodes b L. Both are subsets of the finite type Code b L, so Set.ncard always returns the exact finite cardinality and never hits the 0-for-infinite-set junk value.",
+      "blocking": false
+    },
+    {
+      "declaration": "ExactPrefixCodeProportionForLargeAlphabets.slack",
+      "kind": "division_operator",
+      "justification": "Natural division q := i / (b - 1) is the intended Euclidean quotient with b - 1 >= 1 under 2 <= b (theoremSix); real division ((b : R) - (r : R)) / (b : R) ^ (q + 1) has denominator >= 2 > 0.",
+      "blocking": false
+    },
+    {
+      "declaration": "ExactPrefixCodeProportionForLargeAlphabets.slack",
+      "kind": "modulo_operator",
+      "justification": "Natural modulo r := i % (b - 1) is guarded by 2 <= b in theoremSix, so b - 1 >= 1 > 0 and r is the unique remainder satisfying 0 <= r < b - 1 and i = q*(b - 1) + r.",
+      "blocking": false
+    },
+    {
+      "declaration": "ExactPrefixCodeProportionForLargeAlphabets.slack",
+      "kind": "nat_truncating_sub",
+      "justification": "Natural subtraction b - 1 is guarded by 2 <= b in theoremSix, so b - 1 >= 1 never truncates. Numerator subtraction (b : R) - (r : R) is in R.",
+      "blocking": false
+    },
+    {
+      "declaration": "ExactPrefixCodeProportionForLargeAlphabets.staircaseCount",
+      "kind": "junk_value_api",
+      "justification": "Set.ncard on udCodes 2 ⟨j, ...⟩, a subset of the finite type Code 2 ⟨j, ...⟩, so Set.ncard always returns the exact finite cardinality.",
+      "blocking": false
+    },
+    {
+      "declaration": "ExactPrefixCodeProportionForLargeAlphabets.theoremB",
+      "kind": "division_operator",
+      "justification": "Real division in the constant 1 / 160; denominator 160 != 0.",
+      "blocking": false
+    },
+    {
+      "declaration": "ExactPrefixCodeProportionForLargeAlphabets.theoremFour_bounds",
+      "kind": "division_operator",
+      "justification": "Natural division m * (m - 1) / 2 is exact because m * (m - 1) is always even; natural division m ^ 2 / 4 is intentionally floor(m^2 / 4) matching theorem.md; real divisions by (2 : R)^e >= 1 and (staircaseCount j : R) >= 2^j >= 2 have strictly positive denominators.",
+      "blocking": false
+    },
+    {
+      "declaration": "ExactPrefixCodeProportionForLargeAlphabets.theoremFour_bounds",
+      "kind": "nat_truncating_sub",
+      "justification": "Natural subtractions m - 1 (under 2 <= m) and (m - 1) - (j : N) (evaluated inside indexMin m only for (j : N) < m, i.e., (j : N) <= m - 1) are always nonnegative and never truncate.",
+      "blocking": false
+    },
+    {
+      "declaration": "ExactPrefixCodeProportionForLargeAlphabets.theoremFour_factorial",
+      "kind": "division_operator",
+      "justification": "Real division 1 / (Nat.factorial m : R); denominator m! >= 120 > 0 for 5 <= m.",
+      "blocking": false
+    },
+    {
+      "declaration": "ExactPrefixCodeProportionForLargeAlphabets.theoremOne",
+      "kind": "nat_truncating_sub",
+      "justification": "Static scanner false positive on real subtraction 1 - kraft b P (triggered by N in the binder signature); the elaborated expression uses HSub.hSub on R and has no natural subtraction.",
+      "blocking": false
+    },
+    {
+      "declaration": "ExactPrefixCodeProportionForLargeAlphabets.theoremR",
+      "kind": "junk_value_api",
+      "justification": "InfSet.sInf on RHS set {(1 - kraft b L) * rho b L | (L.size : N) = m and kraft b L < 1}. Under 2 <= b and 1 <= m, the set is nonempty (m words of length m have kraft = m/b^m < 1) and bounded below by 0, so sInf is the genuine real infimum.",
+      "blocking": false
+    },
+    {
+      "declaration": "ExactPrefixCodeProportionForLargeAlphabets.theoremR",
+      "kind": "nat_truncating_sub",
+      "justification": "Static scanner false positive on real subtraction 1 - kraft b L (triggered by N in the binder signature); the elaborated expression uses HSub.hSub on R and has no natural subtraction.",
+      "blocking": false
+    },
+    {
+      "declaration": "ExactPrefixCodeProportionForLargeAlphabets.theoremSix",
+      "kind": "division_operator",
+      "justification": "Real division 1 / (b : R) ^ (k * (m - (b - 1) * k)); under 2 <= b, the denominator is at least 1 > 0.",
+      "blocking": false
+    },
+    {
+      "declaration": "ExactPrefixCodeProportionForLargeAlphabets.theoremSix",
+      "kind": "nat_truncating_sub",
+      "justification": "Natural subtractions b - 1 (under 2 <= b, >= 1), m - 1 (under 1 <= m, >= 0), and m - (b - 1) * k (under hk : (b - 1) * k < m, >= 1) never truncate.",
+      "blocking": false
+    },
+    {
+      "declaration": "ExactPrefixCodeProportionForLargeAlphabets.xi",
+      "kind": "junk_value_api",
+      "justification": "InfSet.sInf on {rho b L | (L.size : N) = m and Admissible b L}. Every Spec theorem invoking xi enforces 2 <= b and 1 <= m, where the admissible set is nonempty (e.g. m words of length m + 1) and bounded below by 0, so xi b m is the genuine real GLB (Sanity.lean: xi_isGLB).",
+      "blocking": false
+    },
+    {
+      "declaration": "PrefixCodeProportion.binaryStaircaseBound",
+      "kind": "division_operator",
+      "justification": "SpecBlind counterpart of theoremFour_bounds M: real inverse ((2 : R) ^ e)^(-1) and real division by (binaryStaircaseUD j : R) >= 2^j >= 2; all denominators strictly positive for j in Set.Ico 1 m.",
+      "blocking": false
+    },
+    {
+      "declaration": "PrefixCodeProportion.binaryStaircaseBound",
+      "kind": "junk_value_api",
+      "justification": "SpecBlind InfSet.sInf over finite image of Set.Ico 1 m; invoked only under 2 <= m (theorem4_bounds), where Set.Ico 1 m is nonempty and finite so sInf is the exact minimum.",
+      "blocking": false
+    },
+    {
+      "declaration": "PrefixCodeProportion.binaryStaircaseBound",
+      "kind": "nat_truncating_sub",
+      "justification": "SpecBlind natural subtractions m - 1 - j inside image of Set.Ico 1 m; for 1 <= j < m, j <= m - 1 so neither subtraction truncates.",
+      "blocking": false
+    },
+    {
+      "declaration": "PrefixCodeProportion.binaryStaircaseUD",
+      "kind": "junk_value_api",
+      "justification": "SpecBlind Set.ncard on UDCodes 2 (staircaseProfile j), a finite set of length-bounded binary code tuples, so Set.ncard returns the exact finite cardinality.",
+      "blocking": false
+    },
+    {
+      "declaration": "PrefixCodeProportion.formulaMin",
+      "kind": "division_operator",
+      "justification": "SpecBlind real division (j : R) / (b : R); all callers enforce 2 <= b so denominator > 0.",
+      "blocking": false
+    },
+    {
+      "declaration": "PrefixCodeProportion.formulaMin",
+      "kind": "junk_value_api",
+      "justification": "SpecBlind InfSet.sInf over finite image of Set.Icc 1 (m - 1); all callers enforce 2 <= m, so the set is finite and nonempty and sInf equals the exact minimum.",
+      "blocking": false
+    },
+    {
+      "declaration": "PrefixCodeProportion.formulaMin",
+      "kind": "nat_truncating_sub",
+      "justification": "SpecBlind natural subtractions m - 1 (under 2 <= m, >= 1) and m - j (for j in Set.Icc 1 (m - 1), >= 1) never truncate; base subtraction 1 - j/b is in R.",
+      "blocking": false
+    },
+    {
+      "declaration": "PrefixCodeProportion.kraftSum",
+      "kind": "division_operator",
+      "justification": "SpecBlind real inverse ((b : R) ^ (L i))^(-1); all callers enforce 2 <= b so (b : R) ^ (L i) >= 1 > 0.",
+      "blocking": false
+    },
+    {
+      "declaration": "PrefixCodeProportion.leastSlack",
+      "kind": "division_operator",
+      "justification": "SpecBlind natural Euclidean quotient i / (b - 1) (with b - 1 >= 1 under 2 <= b) and real division by (b : R) ^ (i / (b - 1) + 1) >= 2 > 0.",
+      "blocking": false
+    },
+    {
+      "declaration": "PrefixCodeProportion.leastSlack",
+      "kind": "modulo_operator",
+      "justification": "SpecBlind natural modulo i % (b - 1) under 2 <= b (b - 1 >= 1 > 0), matching Euclidean remainder 0 <= r < b - 1.",
+      "blocking": false
+    },
+    {
+      "declaration": "PrefixCodeProportion.leastSlack",
+      "kind": "nat_truncating_sub",
+      "justification": "SpecBlind natural subtraction b - 1 is guarded by 2 <= b in theorem6_lower so b - 1 >= 1 never truncates; numerator subtraction is in R.",
+      "blocking": false
+    },
+    {
+      "declaration": "PrefixCodeProportion.prefixRatio",
+      "kind": "division_operator",
+      "justification": "SpecBlind real division ((PrefixCodes b L).ncard : R) / ((UDCodes b L).ncard : R); all callers enforce 2 <= b and IsAdmissible b L (or kraftSum < 1), guaranteeing nonzero UD cardinality.",
+      "blocking": false
+    },
+    {
+      "declaration": "PrefixCodeProportion.prefixRatio",
+      "kind": "junk_value_api",
+      "justification": "SpecBlind Set.ncard on PrefixCodes b L and UDCodes b L; both are finite sets of length-bounded tuples over Fin b, so Set.ncard is exact.",
+      "blocking": false
+    },
+    {
+      "declaration": "PrefixCodeProportion.propositionS_below_threshold",
+      "kind": "nat_truncating_sub",
+      "justification": "SpecBlind natural subtraction m - 1 in hypothesis b <= m - 1 is guarded by 3 <= m, so m - 1 >= 2 is exact.",
+      "blocking": false
+    },
+    {
+      "declaration": "PrefixCodeProportion.theorem1",
+      "kind": "nat_truncating_sub",
+      "justification": "Static scanner false positive on real subtraction 1 - kraftSum b P in SpecBlind.theorem1; elaborated subtraction is on R.",
+      "blocking": false
+    },
+    {
+      "declaration": "PrefixCodeProportion.theorem4_bounds",
+      "kind": "division_operator",
+      "justification": "SpecBlind counterpart of theoremFour_bounds: natural m*(m-1)/2 is exact (even numerator), natural m^2/4 is floor(m^2/4), and real inverses ((2 : R)^e)^(-1) have strictly positive bases.",
+      "blocking": false
+    },
+    {
+      "declaration": "PrefixCodeProportion.theorem4_bounds",
+      "kind": "nat_truncating_sub",
+      "justification": "SpecBlind natural subtraction m - 1 is guarded by 2 <= m, so m - 1 >= 1 never truncates.",
+      "blocking": false
+    },
+    {
+      "declaration": "PrefixCodeProportion.theorem4_lt_inv_factorial",
+      "kind": "division_operator",
+      "justification": "SpecBlind real division 1 / (Nat.factorial m : R); denominator m! >= 120 > 0 for 5 <= m.",
+      "blocking": false
+    },
+    {
+      "declaration": "PrefixCodeProportion.theorem6_lower",
+      "kind": "nat_truncating_sub",
+      "justification": "SpecBlind natural subtraction m - 1 in Finset.Icc 1 (m - 1) is guarded by 1 <= m (at m = 1, Finset.Icc 1 0 = empty, giving empty product 1).",
+      "blocking": false
+    },
+    {
+      "declaration": "PrefixCodeProportion.theorem6_upper",
+      "kind": "division_operator",
+      "justification": "SpecBlind real inverse ((b : R) ^ (k * (m - (b - 1) * k)))^(-1); under 2 <= b, the base power is at least 1 > 0.",
+      "blocking": false
+    },
+    {
+      "declaration": "PrefixCodeProportion.theorem6_upper",
+      "kind": "nat_truncating_sub",
+      "justification": "SpecBlind natural subtractions b - 1 (under 2 <= b) and m - (b - 1) * k (under hk : (b - 1) * k < m) are >= 1 and never truncate.",
+      "blocking": false
+    },
+    {
+      "declaration": "PrefixCodeProportion.theoremB",
+      "kind": "division_operator",
+      "justification": "SpecBlind real division in constant (1 : R) / 160; denominator 160 != 0.",
+      "blocking": false
+    },
+    {
+      "declaration": "PrefixCodeProportion.theoremR",
+      "kind": "junk_value_api",
+      "justification": "SpecBlind InfSet.sInf on RHS image of {L | IsLengthProfile L and kraftSum b L < 1}; nonempty and bounded below by 0 under 2 <= b, 1 <= m.",
+      "blocking": false
+    },
+    {
+      "declaration": "PrefixCodeProportion.theoremR",
+      "kind": "nat_truncating_sub",
+      "justification": "Static scanner false positive on real subtraction 1 - kraftSum b L in SpecBlind.theoremR; elaborated subtraction is on R.",
+      "blocking": false
+    },
+    {
+      "declaration": "PrefixCodeProportion.xi",
+      "kind": "junk_value_api",
+      "justification": "SpecBlind InfSet.sInf on prefixRatio b '' {L | IsAdmissible b L}; all callers enforce 2 <= b and 1 <= m, where the set is nonempty and bounded below by 0, so sInf is the genuine real GLB.",
+      "blocking": false
+    }
+  ],
+  "backtranslation": {
+    "path": "backtranslation.json",
+    "sha256": "99ed84daad14e558bc89dc38a02b99c8e87c9955054dedf7cf1563b941c81bdf",
+    "packet_sha256": "6fff3c1c273a5c9112e074f00568fc1399496d4c40f7ac94839b0da7d082f1bb",
+    "model": "gemini-4-neon-xhigh",
+    "family": "google",
+    "agreement": "full"
+  }
+}

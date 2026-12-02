@@ -1,0 +1,58 @@
+{
+ "model": "gemini-4-neon-xhigh",
+ "family": "google",
+ "role": "lean-spec-blind",
+ "effort": "xhigh (encoded in the model id)",
+ "session_id": "5f3ba559-7508-4e68-b685-c3d8bb2666a1",
+ "started": "2026-11-30T19:51:55-0700",
+ "finished": "2026-11-30T20:02:04-0700",
+ "turn2_started": "2026-11-30T23:37:27-0700",
+ "turn2_finished": "2026-11-30T23:40:02-0700",
+ "exit": 0,
+ "brief_sha256": "1135fcaa47a977251f3b9da2906110ca69c089821d459c5610fc37dd44d7a9f8",
+ "turn2_brief_sha256": "7ce16e30569f743df6bf37d7f9c3d71092f1242c00a3487dc45e0b65859b70c4",
+ "theorem_md_sha256": "c483f8fed0ecaf0dc5ab382b91a1cb4ec00a7c76f3262a316f7b00c7000a834a",
+ "specblind_lean_v1_sha256": "35740178b52b9167761f5c301a5c279d754b89816a6c6355fa9a9e263424ad18",
+ "specblind_lean_sha256": "6502e91d9b6adb7eafe115e64fd6a19b48fa8fb3fcc718a6e4820928322ff479",
+ "seat_log_v1_sha256": "f017f50706917cff3805587e91bcabed67611b5823e69358e379a302b888c1be",
+ "seat_log_sha256": "4ca58720f0d5da8e1ee4389941aa9761efb59f3681379b7a18d04bdc4db7f5e1",
+ "last_message_sha256": "92a42febf3497bbebda73694ed7b8dd9d8cf85fca8b1900cbe312bbfa4dadb8f",
+ "follow_up_messages_to_seat": 1,
+ "coordinator_edits": 0,
+ "theorems": [
+  "PrefixCodeProportion.isPrefixCode_injective",
+  "PrefixCodeProportion.prefixCodes_subset_udCodes",
+  "PrefixCodeProportion.kraftMcMillan",
+  "PrefixCodeProportion.theoremA",
+  "PrefixCodeProportion.propositionS_below_threshold",
+  "PrefixCodeProportion.propositionS_iff",
+  "PrefixCodeProportion.theoremB",
+  "PrefixCodeProportion.theoremR",
+  "PrefixCodeProportion.theorem1",
+  "PrefixCodeProportion.theorem4_staircase_card_ge",
+  "PrefixCodeProportion.theorem4_bounds",
+  "PrefixCodeProportion.theorem4_lt_inv_factorial",
+  "PrefixCodeProportion.theorem6_lower",
+  "PrefixCodeProportion.theorem6_upper"
+ ],
+ "not_stated": [],
+ "elaboration": {
+  "seat_exit_code": 0,
+  "coordinator_exit_code": 0,
+  "sorry_warnings": 14,
+  "errors": 0
+ },
+ "log_audit": {
+  "tool_calls": {
+   "read_file": 20,
+   "run_command": 6,
+   "write_file": 1,
+   "edit_file": 1
+  },
+  "read_outside_seat": "10 Mathlib source files only (turn 1); none in turn 2 (read only followup-v2.md, inputs/theorem.md, own SpecBlind.lean and logs)",
+  "limits": "the seat ran unsandboxed; its log cannot show its runner's own configuration reads"
+ },
+ "notes": [
+  "Written from inputs/theorem.md alone. Turn 1 ran at the same time as the GPT Spec seat, in a separate folder; its log shows no read of that folder. Turn 2 (resumed same session) added three Definitions-section assertions (isPrefixCode_injective, prefixCodes_subset_udCodes, kraftMcMillan) without altering any Turn 1 lines, reading only followup-v2.md (naming no Spec file/names) and inputs/theorem.md. Only this session counts as blind."
+ ]
+}

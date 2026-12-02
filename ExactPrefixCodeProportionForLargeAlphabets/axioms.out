@@ -1,0 +1,335 @@
+'ExactPrefixCodeProportionForLargeAlphabets.Dangling.injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.Dangling.no_match' depends on axioms: [propext, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.HasDigits.add_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.HasDigits.slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.K_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.K_comb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.K_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.K_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.K_lt_one_of_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.K_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.K_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.K_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.K_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.K_replicate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.K_replicate_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.K_stair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.PF.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.PF_ext_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.Pos.get' does not depend on any axioms
+'ExactPrefixCodeProportionForLargeAlphabets.Pos.tail' does not depend on any axioms
+'ExactPrefixCodeProportionForLargeAlphabets.Profile.get_list' depends on axioms: [propext, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.Profile.list_length' depends on axioms: [propext]
+'ExactPrefixCodeProportionForLargeAlphabets.Profile.pos' depends on axioms: [propext]
+'ExactPrefixCodeProportionForLargeAlphabets.admissibility_iffs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.admissible_of_udCodes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.bonferroni_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.cN_le_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.cN_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.c_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.c_1_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.c_21_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.c_22_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.c_2_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.c_321_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.c_421_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.card_comps_add_extending_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.card_comps_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.card_factors_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.card_filter_border_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.card_filter_factor_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.card_not_extending_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.card_opt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.card_prefix_extensions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.card_tup_pr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.card_tup_ud' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.card_word_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.card_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.card_words_with_prefix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.cat_comp_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.cat_ext_map_some' depends on axioms: [propext]
+'ExactPrefixCodeProportionForLargeAlphabets.comb_length' depends on axioms: [propext]
+'ExactPrefixCodeProportionForLargeAlphabets.comb_pos' depends on axioms: [propext, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.comp_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.count3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.count4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.eventually_K_cons_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.eventually_extends' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.eventually_udN_opt_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.eventually_ρ_cons_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.exists_desc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.exists_equiv_of_perm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.exists_growth_rate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.exists_map_some' depends on axioms: [propext]
+'ExactPrefixCodeProportionForLargeAlphabets.exists_short_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.ext_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.f_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.factorial_lt_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.get_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.get_ofFn_comp' depends on axioms: [propext, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.half_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.hasDigits_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.indexMin_bddBelow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.indexMin_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.injective_cat_comp' depends on axioms: [propext, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.injective_of_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.inv_pow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.kr_le_one_of_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.kraft_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.le_indexMin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.le_xi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.le_xi_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.le_ρ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.leastSlack_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.leastSlack_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.leastSlack_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.leastSlack_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.leastSlack_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.length_cat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.length_le_ud' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.mem_binTuples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.mem_binWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.mem_comps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.mem_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.mem_prefixCodes' does not depend on any axioms
+'ExactPrefixCodeProportionForLargeAlphabets.mem_udCodes' does not depend on any axioms
+'ExactPrefixCodeProportionForLargeAlphabets.mem_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.ncard_prefixCodes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.ncard_udCodes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.no_window' depends on axioms: [propext, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.nonempty_prefixCodes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.not_injective_of_collision' does not depend on any axioms
+'ExactPrefixCodeProportionForLargeAlphabets.ofList_list' depends on axioms: [propext, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.one_le_ρ_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.phi_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.phi_two_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.pos1' depends on axioms: [propext, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.pos2' depends on axioms: [propext, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.pos21' depends on axioms: [propext, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.pos22' depends on axioms: [propext, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.pos222' depends on axioms: [propext, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.pos31' depends on axioms: [propext, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.pos321' depends on axioms: [propext, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.pos421' depends on axioms: [propext, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.pos4321' depends on axioms: [propext, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.pos_of' does not depend on any axioms
+'ExactPrefixCodeProportionForLargeAlphabets.pos_replicate' depends on axioms: [propext]
+'ExactPrefixCodeProportionForLargeAlphabets.pow_le_cN_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.prN_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.prN_le_udN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.prN_opt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.pr_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.pr_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.pr_le_ud' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.pr_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.pr_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.pr_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.pr_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.pr_pos'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.pr_stair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.prefixCodes_subset_udCodes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.prefix_replicate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.prod_slack_le_xi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.prod_slack_le_ρ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.prod_slack_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.propositionS_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.propositionS_sign' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.rho_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.rset_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.slack_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.slack_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.slack_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.slack_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.split_ones' depends on axioms: [propext, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.sq_sub_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.stair_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.stair_length' does not depend on any axioms
+'ExactPrefixCodeProportionForLargeAlphabets.stair_perm' depends on axioms: [propext, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.stair_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.staircaseCount_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.step_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.steps_two_to_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.tail_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.theoremA_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.theoremA_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.theoremB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.theoremFour_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.theoremFour_count' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.theoremFour_factorial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.theoremOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.theoremR' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.theoremSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.token_of_occurrence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.tup_val_congr' does not depend on any axioms
+'ExactPrefixCodeProportionForLargeAlphabets.udN_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.udN_le_prN_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.udN_opt_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.ud_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.ud_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.ud_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.ud_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.ud_222' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.ud_31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.ud_321' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.ud_421' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.ud_4321_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.ud_cons_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.ud_cons_le'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.ud_le_of_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.ud_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.ud_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.ud_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.ud_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.val_optEquiv_symm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.weierstrass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.xi_add_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.xi_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.xi_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.xi_le_stair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.xi_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.ρ_cons_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.ρ_cons_ge'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.ρ_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.ρ_mul_ud' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.ρ_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.ρ_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.ρ_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.admissibility_iffs_nonvacuous' depends on axioms: [propext]
+'ExactPrefixCodeProportionForLargeAlphabets.admissibility_iffs_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.admissible_sTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.codeEqual_not_prefix' depends on axioms: [propext]
+'ExactPrefixCodeProportionForLargeAlphabets.codeEqual_not_ud' depends on axioms: [propext]
+'ExactPrefixCodeProportionForLargeAlphabets.codeGood_prefix' depends on axioms: [propext]
+'ExactPrefixCodeProportionForLargeAlphabets.codeGood_ud' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.codeSuffix_not_prefix' depends on axioms: [propext, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.codeSuffix_ud' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.indexMin_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.indexMin_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.indexMin_two_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.kraft_sCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.kraft_sOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.kraft_sThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.kraft_sTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.kraft_sTwo_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.mem_udCodes_iff_nonempty' depends on axioms: [propext, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.ncard_prefixCodes_sCore' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.ncard_udCodes_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.ncard_udCodes_sCore' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.not_admissible_sThree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.prefixCodes_subset_udCodes_nonvacuous' depends on axioms: [propext]
+'ExactPrefixCodeProportionForLargeAlphabets.prefixCodes_subset_udCodes_witness' depends on axioms: [propext]
+'ExactPrefixCodeProportionForLargeAlphabets.printedMinimum_two_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.propositionS_iff_nonvacuous' does not depend on any axioms
+'ExactPrefixCodeProportionForLargeAlphabets.propositionS_sign_nonvacuous' does not depend on any axioms
+'ExactPrefixCodeProportionForLargeAlphabets.rho_sCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.rho_sCore_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.slack_three_two_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.slack_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.staircaseCount_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.staircaseCount_three_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.theoremA_nonvacuous' does not depend on any axioms
+'ExactPrefixCodeProportionForLargeAlphabets.theoremFour_bounds_nonvacuous' does not depend on any axioms
+'ExactPrefixCodeProportionForLargeAlphabets.theoremFour_count_nonvacuous' depends on axioms: [propext]
+'ExactPrefixCodeProportionForLargeAlphabets.theoremFour_count_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.theoremFour_factorial_nonvacuous' does not depend on any axioms
+'ExactPrefixCodeProportionForLargeAlphabets.theoremOne_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.theoremOne_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.theoremR_nonvacuous' does not depend on any axioms
+'ExactPrefixCodeProportionForLargeAlphabets.theoremR_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.theoremSix_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.xi_isGLB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.xi_two_three_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.xi_two_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactPrefixCodeProportionForLargeAlphabets.xi_two_two_ne_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

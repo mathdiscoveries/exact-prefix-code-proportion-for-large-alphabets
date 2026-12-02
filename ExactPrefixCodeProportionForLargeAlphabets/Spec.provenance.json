@@ -1,0 +1,48 @@
+{
+ "family": "openai",
+ "model": "gpt-6.2-astra",
+ "effort": "xhigh",
+ "session_id": "01a22f84-2ddf-7873-9732-3dd48b5e4a86",
+ "wrapper": "~/.claude/skills/cross-model-seats/scripts/run_seat.sh",
+ "started": "2026-11-30T19:58:49-0700",
+ "finished": "2026-11-30T19:59:45-0700",
+ "exit": 0,
+ "brief": "brief.md",
+ "brief_sha256": "9edd2c6e73fbe29dde40087f42b84273c259f46fd2cceb4e4496f41f1f769f79",
+ "followup_sha256": "3439d66ade7993b94d741e0a7be5305b8d231d8391f9485ad916efc8d3fb9eb6",
+ "input_sha256": {
+  "inputs/theorem.md": "c483f8fed0ecaf0dc5ab382b91a1cb4ec00a7c76f3262a316f7b00c7000a834a",
+  "INPUT.sha256": "1f4839c20d268f2f2fa0d1e7926a4be57d33bf0479c08b62dbecb3ac8259c5a2"
+ },
+ "output_sha256": {
+  "Spec.lean": "d378e941c92c675afe2174ec95994ee637091553546293b880d47ff3f7c72392",
+  "last-message.md": "5638ff597005617bba9b2144298faae0008e1eb296e5b2d7b31f741fb3201af4",
+  "seat.log": "b3f368a86a2a95fb7e34f6a06cb21fe74bd3de43f438c645c4e8bdc3466457ee"
+ },
+ "turns": 2,
+ "turn_1": {
+  "output_sha256": {
+   "Spec.lean": "48f2a0e52aa65270b8779fd550928598f9ff211db805fba84f3d66dc288edcaa",
+   "last-message.md": "091a9e9362526c02868ebf450abbaa1ecd9da7de13aead5cb7e56b5ba3d491d8",
+   "seat.log": "8e393954617ee46f2a68193f5935b131d8d360f4bef7d917087e578f9844c5e8"
+  },
+  "started": "2026-11-30T19:51:51-0700",
+  "finished": "2026-11-30T19:57:08-0700"
+ },
+ "turn_2": {
+  "brief": "followup2.md",
+  "resumed_from": "01a22f84-2ddf-7873-9732-3dd48b5e4a86",
+  "change": "one import line (deprecated module replaced)"
+ },
+ "elaboration": {
+  "by": "coordinator",
+  "command": "check.sh (lean v4.35.0, shared Mathlib, slot)",
+  "exit": 0,
+  "sorry_warnings": 12,
+  "errors": 0
+ },
+ "log_audit": "shell commands and patches only in its own folder; no web, agent, git or Lean call; harness context not shown",
+ "notes": [
+  "Written from inputs/theorem.md alone; the seat never saw proof.md, errata, the blind file, or any earlier formalization."
+ ]
+}

@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Exact infimum of the prefix-code proportion for alphabets with at least as many letters as words, and for five binary words"
+  description: "Over a b-letter alphabet (b >= 2), write rho_b(L) = |PR_b(L)| / |UD_b(L)| for the share of prefix codes among uniquely decodable codes with admissible length profile L = (a_1, ..., a_m), and let xi_{b,m} = inf_L rho_b(L). Woryna (2018) asked for the exact value of xi_{b,m} for b >= 2 and m >= 3. We settle this exact-value question for all b >= m >= 2 and for (b, m) = (2, 5): whenever b >= m, xi_{b,m} = min_{1 <= j <= m-1} (1 - j/b)^{m-j}, and this formula equals xi_{b,m} if and only if b >= m. For five binary words, xi_{2,5} = 1/160. We also prove a longest-word reduction, an iterated core bound, binary bounds giving xi_{2,m} < 1/m! for m >= 5, and general slack bounds; apart from (2, 3) and (2, 5), 2 <= b < m stays open. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page and archive: https://mathdiscoveries.org/results/exact-prefix-code-proportion-for-large-alphabets"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.CO", "cs.IT"]
+  msc2020: ["94A45", "68R15"]
+
+sources:
+  - title: "Exact infimum of the prefix-code proportion for alphabets with at least as many letters as words, and for five binary words"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/exact-prefix-code-proportion-for-large-alphabets"
+    type: paper
+    location: "https://mathdiscoveries.org/results/exact-prefix-code-proportion-for-large-alphabets"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+related_formalizations: []
+
+status:
+  scope: "12 of 12 main claims exact in pure-kernel Lean 4 + Mathlib (zero sorry, zero native_decide, standard axioms only): Theorems 1, 4, 5, 6, 8, 10; Propositions 2, 11, 12; Corollaries 3, 9; and Lemma 7."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "AI systems for mathematical discovery and Lean 4 formalization."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated review)"
+  notes: "Checked via ExactPrefixCodeProportionForLargeAlphabets/Verify.lean (zero sorry, zero native_decide, standard axioms only). No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "ExactPrefixCodeProportionForLargeAlphabets"
+  theorems:
+    - name: "prefixCodes_subset_udCodes"
+      informal: "Proposition 11 (prefix inclusion): every prefix code is uniquely decodable (PR_b(L) subset UD_b(L))."
+    - name: "admissibility_iffs"
+      informal: "Proposition 12 (Kraft-McMillan admissibility): UD_b(L) nonempty iff PR_b(L) nonempty iff K_b(L) <= 1."
+    - name: "theoremA"
+      informal: "Theorem 1 (exact infimum for b >= m): xi_{b,m} = min_{1 <= j <= m-1} (1 - j/b)^{m-j} for all b >= m >= 2."
+    - name: "propositionS_sign"
+      informal: "Proposition 2 (sign breakdown below b = m): for m >= 3 and 2 <= b <= m - 1, the printed minimum is <= 0 < xi_{b,m}."
+    - name: "propositionS_iff"
+      informal: "Corollary 3 (sharp validity threshold): for all b, m >= 2, the printed minimum equals xi_{b,m} iff b >= m."
+    - name: "theoremB"
+      informal: "Theorem 4 (five binary words): xi_{2,5} = 1/160."
+    - name: "theoremR"
+      informal: "Theorem 5 (longest-word reduction): xi_{b,m+1} = inf { (1 - K_b(L)) rho_b(L) : |L| = m, K_b(L) < 1 }."
+    - name: "theoremOne"
+      informal: "Theorem 6 (iterated core bound): xi_{b,|P|+t} <= (1 - K_b(P))^t rho_b(P) for nonempty P with K_b(P) < 1 and t >= 1."
+    - name: "theoremFour_count"
+      informal: "Lemma 7 (binary staircase cardinality): S_j = |UD_2((1, 2, ..., j))| >= 2^j for every j >= 1."
+    - name: "theoremFour_bounds"
+      informal: "Theorem 8 (two-sided binary bounds): 2^{-m(m-1)/2} <= xi_{2,m} <= min_{1 <= j < m} 2^{-j(m-1-j)} / S_j <= 2^{-floor(m^2/4)}."
+    - name: "theoremFour_factorial"
+      informal: "Corollary 9 (sub-factorial binary decay): xi_{2,m} < 1/m! for every m >= 5."
+    - name: "theoremSix"
+      informal: "Theorem 10 (general slack and comb bounds): prod_{i=1}^{m-1} s_{b,i} <= xi_{b,m} <= b^{-k(m - (b-1)k)} for (b - 1)k < m."

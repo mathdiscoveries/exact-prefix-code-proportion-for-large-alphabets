@@ -1,0 +1,20 @@
+{
+ "family": "google",
+ "model": "gemini-4-neon-xhigh",
+ "effort": "xhigh (in the model name)",
+ "brief": "/Users/tyler/labs/flagship-v2/.runs/lean-factory/woryna/translation/packet-only/brief.md",
+ "brief_sha256": "8cc0844f40d3f8f4e0a55d58d91f8bdd9d83d90a5599af7ce5c2f4fd9ddc1c96",
+ "resumed_from": "",
+ "pid": "88367",
+ "session_id": "845d423a-fa4e-4b04-bb7f-a72e69abf874",
+ "seat": "run_seat.sh -f gemini, fresh session, launched by lean-factory; folder inside the lab git tree",
+ "spec_author_family": "openai",
+ "packet_sha256": "6fff3c1c273a5c9112e074f00568fc1399496d4c40f7ac94839b0da7d082f1bb",
+ "backtranslation_sha256": "99ed84daad14e558bc89dc38a02b99c8e87c9955054dedf7cf1563b941c81bdf",
+ "seat_log_sha256": "0931aac2ba0d2c403966a987beb65a653fb5064716cd467398e7cbe4c4f7266a",
+ "log_audit": "Read only packet-only/brief.md and packet-only/fidelity-packet.json, wrote backtranslation.json only. Unsandboxed; log cannot show runner config reads.",
+ "note": "The blind Spec of this root was also written by a google model, in a different session.",
+ "started": "2026-11-30T22:53:53-0700",
+ "finished": "2026-11-30T23:00:38-0700",
+ "exit": "0"
+}
