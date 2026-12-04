@@ -24,6 +24,15 @@ sources:
     relationship: formalizes
     author_endorsement: participated
     note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/exact-prefix-code-proportion-for-large-alphabets."
+  - title: "On the set of uniquely decodable codes with a given sequence of code word lengths"
+    authors:
+      - "A. Woryna"
+    id: "https://arxiv.org/abs/1608.08381"
+    type: paper
+    location: "Discrete Math. 340 (2017), no. 2, 51--57"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). formula (1) for $. Published/alternate record: https://doi.org/10.1016/j.dam.2018.02.026."
 
 related_formalizations: []
 
