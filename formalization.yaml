@@ -32,7 +32,8 @@ sources:
     location: "Discrete Math. 340 (2017), no. 2, 51--57"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). formula (1) for $. Published/alternate record: https://doi.org/10.1016/j.dam.2018.02.026."
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). formula (1) for $. Published/alternate record: https://doi.org/10.1016/j.dam.2018.02.026. Preprint: https://arxiv.org/abs/1804.02531 (arXiv:1804.02531)."
+
 
 related_formalizations: []
 
@@ -92,3 +93,5 @@ alignment:
       informal: "Corollary 9 (sub-factorial binary decay): xi_{2,m} < 1/m! for every m >= 5."
     - name: "theoremSix"
       informal: "Theorem 10 (general slack and comb bounds): prod_{i=1}^{m-1} s_{b,i} <= xi_{b,m} <= b^{-k(m - (b-1)k)} for (b - 1)k < m."
+
+acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to A. Woryna and cited authors in sources."

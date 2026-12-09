@@ -15,7 +15,7 @@ lake build
 
 ## Prior Work and Antecedents
 
-- **A. Woryna**, *"On the set of uniquely decodable codes with a given sequence of code word lengths"* (`https://arxiv.org/abs/1608.08381`) — Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). formula (1) for $. Published/alternate record: https://doi.org/10.1016/j.dam.2018.02.026.
+- **A. Woryna**, *"On the set of uniquely decodable codes with a given sequence of code word lengths"* ([arXiv:1608.08381](https://arxiv.org/abs/1608.08381), [arXiv:1804.02531](https://arxiv.org/abs/1804.02531), [doi:10.1016/j.dam.2018.02.026](https://doi.org/10.1016/j.dam.2018.02.026)) — Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). formula (1) for $. Published/alternate record: https://doi.org/10.1016/j.dam.2018.02.026. Preprint: https://arxiv.org/abs/1804.02531 (arXiv:1804.02531).
 
 ## Provenance and Review Status
 
