@@ -33,6 +33,15 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). formula (1) for $. Published/alternate record: https://doi.org/10.1016/j.dam.2018.02.026. Preprint: https://arxiv.org/abs/1804.02531 (arXiv:1804.02531)."
+  - title: "On the proportion of prefix codes in the set of three-element codes"
+    authors:
+      - "A. Woryna"
+    id: "https://arxiv.org/abs/2005.00301"
+    type: paper
+    location: "Discrete Math. 343 (2020), no. 8, 111939"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source settling the three-word case (xi_{b,3} = 1 - 2/b for b >= 3 and xi_{2,3} = 1/6)."
 
 
 related_formalizations: []
