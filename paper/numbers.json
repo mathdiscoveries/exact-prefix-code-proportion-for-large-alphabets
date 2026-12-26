@@ -1,0 +1,684 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "pr_formula_matches_enum",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "counts_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "staircase_lower_ge_2pow",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "xi25_upper_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "comp_counts",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "row5_comp_ok",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "row6_comp_ok",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "all_14_nodes_ge_1_160",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "row_bounds_exact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "m2_3_4_agreement",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "e1_j_m2_beats_m1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "diag_samples",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "binary_m5_to_m9_lt_inv_fact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "binary_m10_pow_gt_fact",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "slack_sample_values",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "g1_strictly_beats_woryna_thm3",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "thm10_strictly_beats_woryna_thm2",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "box_output_exact",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "bRow11": {
+      "auxiliary": false,
+      "key": "bRow11",
+      "note": "",
+      "ratio": null,
+      "raw": "1/32",
+      "tex": "\\tfrac{1}{32}",
+      "word": null
+    },
+    "bRow12": {
+      "auxiliary": false,
+      "key": "bRow12",
+      "note": "",
+      "ratio": null,
+      "raw": "3/64",
+      "tex": "\\tfrac{3}{64}",
+      "word": null
+    },
+    "bRow13": {
+      "auxiliary": false,
+      "key": "bRow13",
+      "note": "",
+      "ratio": null,
+      "raw": "45/512",
+      "tex": "\\tfrac{45}{512}",
+      "word": null
+    },
+    "bRow14": {
+      "auxiliary": false,
+      "key": "bRow14",
+      "note": "",
+      "ratio": null,
+      "raw": "105/512",
+      "tex": "\\tfrac{105}{512}",
+      "word": null
+    },
+    "bRow4": {
+      "auxiliary": false,
+      "key": "bRow4",
+      "note": "",
+      "ratio": null,
+      "raw": "1/62",
+      "tex": "\\tfrac{1}{62}",
+      "word": null
+    },
+    "bRow5": {
+      "auxiliary": false,
+      "key": "bRow5",
+      "note": "",
+      "ratio": null,
+      "raw": "1/160",
+      "tex": "\\tfrac{1}{160}",
+      "word": null
+    },
+    "bRow6": {
+      "auxiliary": false,
+      "key": "bRow6",
+      "note": "",
+      "ratio": null,
+      "raw": "3/352",
+      "tex": "\\tfrac{3}{352}",
+      "word": null
+    },
+    "bRow7": {
+      "auxiliary": false,
+      "key": "bRow7",
+      "note": "",
+      "ratio": null,
+      "raw": "7/1024",
+      "tex": "\\tfrac{7}{1024}",
+      "word": null
+    },
+    "bRow8": {
+      "auxiliary": false,
+      "key": "bRow8",
+      "note": "",
+      "ratio": null,
+      "raw": "3/448",
+      "tex": "\\tfrac{3}{448}",
+      "word": null
+    },
+    "bRow9": {
+      "auxiliary": false,
+      "key": "bRow9",
+      "note": "",
+      "ratio": null,
+      "raw": "105/4096",
+      "tex": "\\tfrac{105}{4096}",
+      "word": null
+    },
+    "binUb5": {
+      "auxiliary": false,
+      "key": "binUb5",
+      "note": "",
+      "ratio": null,
+      "raw": "1/160",
+      "tex": "\\tfrac{1}{160}",
+      "word": null
+    },
+    "binUb6": {
+      "auxiliary": false,
+      "key": "binUb6",
+      "note": "",
+      "ratio": null,
+      "raw": "1/1280",
+      "tex": "\\tfrac{1}{1280}",
+      "word": null
+    },
+    "binUb7": {
+      "auxiliary": false,
+      "key": "binUb7",
+      "note": "",
+      "ratio": null,
+      "raw": "1/10240",
+      "tex": "\\tfrac{1}{10240}",
+      "word": null
+    },
+    "binUb8": {
+      "auxiliary": false,
+      "key": "binUb8",
+      "note": "",
+      "ratio": null,
+      "raw": "1/81920",
+      "tex": "\\tfrac{1}{81920}",
+      "word": null
+    },
+    "binUb9": {
+      "auxiliary": false,
+      "key": "binUb9",
+      "note": "",
+      "ratio": null,
+      "raw": "1/655360",
+      "tex": "\\tfrac{1}{655360}",
+      "word": null
+    },
+    "c4of12": {
+      "auxiliary": false,
+      "key": "c4of12",
+      "note": "c_4((1,2))",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "c4of124": {
+      "auxiliary": false,
+      "key": "c4of124",
+      "note": "c_4((1,2,4))",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "c5of123": {
+      "auxiliary": false,
+      "key": "c5of123",
+      "note": "c_5((1,2,3))",
+      "ratio": null,
+      "raw": "13",
+      "tex": "13",
+      "word": "thirteen"
+    },
+    "checkCount": {
+      "auxiliary": false,
+      "key": "checkCount",
+      "note": "Total substantive exact checks in compute.py",
+      "ratio": null,
+      "raw": "18",
+      "tex": "18",
+      "word": "eighteen"
+    },
+    "diagJ10": {
+      "auxiliary": false,
+      "key": "diagJ10",
+      "note": "",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "diagJ4a": {
+      "auxiliary": false,
+      "key": "diagJ4a",
+      "note": "",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "diagJ4b": {
+      "auxiliary": false,
+      "key": "diagJ4b",
+      "note": "",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "diagJ5": {
+      "auxiliary": false,
+      "key": "diagJ5",
+      "note": "",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "diagJ6": {
+      "auxiliary": false,
+      "key": "diagJ6",
+      "note": "",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "diagJ8": {
+      "auxiliary": false,
+      "key": "diagJ8",
+      "note": "",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "diagWoryna10": {
+      "auxiliary": false,
+      "key": "diagWoryna10",
+      "note": "",
+      "ratio": null,
+      "raw": "1/10",
+      "tex": "\\tfrac{1}{10}",
+      "word": null
+    },
+    "diagWoryna4": {
+      "auxiliary": false,
+      "key": "diagWoryna4",
+      "note": "",
+      "ratio": null,
+      "raw": "1/4",
+      "tex": "\\tfrac{1}{4}",
+      "word": null
+    },
+    "diagWoryna5": {
+      "auxiliary": false,
+      "key": "diagWoryna5",
+      "note": "",
+      "ratio": null,
+      "raw": "1/5",
+      "tex": "\\tfrac{1}{5}",
+      "word": null
+    },
+    "diagWoryna6": {
+      "auxiliary": false,
+      "key": "diagWoryna6",
+      "note": "",
+      "ratio": null,
+      "raw": "1/6",
+      "tex": "\\tfrac{1}{6}",
+      "word": null
+    },
+    "diagWoryna8": {
+      "auxiliary": false,
+      "key": "diagWoryna8",
+      "note": "",
+      "ratio": null,
+      "raw": "1/8",
+      "tex": "\\tfrac{1}{8}",
+      "word": null
+    },
+    "diagXi10": {
+      "auxiliary": false,
+      "key": "diagXi10",
+      "note": "",
+      "ratio": null,
+      "raw": "16/625",
+      "tex": "\\tfrac{16}{625}",
+      "word": null
+    },
+    "diagXi4": {
+      "auxiliary": false,
+      "key": "diagXi4",
+      "note": "",
+      "ratio": null,
+      "raw": "1/4",
+      "tex": "\\tfrac{1}{4}",
+      "word": null
+    },
+    "diagXi5": {
+      "auxiliary": false,
+      "key": "diagXi5",
+      "note": "",
+      "ratio": null,
+      "raw": "4/25",
+      "tex": "\\tfrac{4}{25}",
+      "word": null
+    },
+    "diagXi6": {
+      "auxiliary": false,
+      "key": "diagXi6",
+      "note": "",
+      "ratio": null,
+      "raw": "1/9",
+      "tex": "\\tfrac{1}{9}",
+      "word": null
+    },
+    "diagXi8": {
+      "auxiliary": false,
+      "key": "diagXi8",
+      "note": "",
+      "ratio": null,
+      "raw": "27/512",
+      "tex": "\\tfrac{27}{512}",
+      "word": null
+    },
+    "e1PairsChecked": {
+      "auxiliary": false,
+      "key": "e1PairsChecked",
+      "note": "Grid pairs (b,m) verified for j=m-2 vs j=m-1",
+      "ratio": null,
+      "raw": "1728",
+      "tex": "1728",
+      "word": "one thousand seven hundred twenty-eight"
+    },
+    "fact10": {
+      "auxiliary": false,
+      "key": "fact10",
+      "note": "",
+      "ratio": null,
+      "raw": "3628800",
+      "tex": "3{,}628{,}800",
+      "word": null
+    },
+    "invFact5": {
+      "auxiliary": false,
+      "key": "invFact5",
+      "note": "",
+      "ratio": null,
+      "raw": "1/120",
+      "tex": "\\tfrac{1}{120}",
+      "word": null
+    },
+    "invFact6": {
+      "auxiliary": false,
+      "key": "invFact6",
+      "note": "",
+      "ratio": null,
+      "raw": "1/720",
+      "tex": "\\tfrac{1}{720}",
+      "word": null
+    },
+    "invFact7": {
+      "auxiliary": false,
+      "key": "invFact7",
+      "note": "",
+      "ratio": null,
+      "raw": "1/5040",
+      "tex": "\\tfrac{1}{5040}",
+      "word": null
+    },
+    "invFact8": {
+      "auxiliary": false,
+      "key": "invFact8",
+      "note": "",
+      "ratio": null,
+      "raw": "1/40320",
+      "tex": "\\tfrac{1}{40320}",
+      "word": null
+    },
+    "invFact9": {
+      "auxiliary": false,
+      "key": "invFact9",
+      "note": "",
+      "ratio": null,
+      "raw": "1/362880",
+      "tex": "\\tfrac{1}{362880}",
+      "word": null
+    },
+    "j105": {
+      "auxiliary": false,
+      "key": "j105",
+      "note": "",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "j54": {
+      "auxiliary": false,
+      "key": "j54",
+      "note": "",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "j65": {
+      "auxiliary": false,
+      "key": "j65",
+      "note": "",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "j85": {
+      "auxiliary": false,
+      "key": "j85",
+      "note": "",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "pow25": {
+      "auxiliary": false,
+      "key": "pow25",
+      "note": "",
+      "ratio": null,
+      "raw": "33554432",
+      "tex": "33{,}554{,}432",
+      "word": null
+    },
+    "pr123": {
+      "auxiliary": false,
+      "key": "pr123",
+      "note": "|PR_2((1,2,3))|",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    },
+    "ub124": {
+      "auxiliary": false,
+      "key": "ub124",
+      "note": "ub((1,2,4)) = 33/64",
+      "ratio": null,
+      "raw": "33/64",
+      "tex": "\\tfrac{33}{64}",
+      "word": null
+    },
+    "ud12": {
+      "auxiliary": false,
+      "key": "ud12",
+      "note": "|UD_2((1,2))|",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "ud123": {
+      "auxiliary": false,
+      "key": "ud123",
+      "note": "S_3 = |UD_2((1,2,3))|",
+      "ratio": null,
+      "raw": "20",
+      "tex": "20",
+      "word": "twenty"
+    },
+    "ud1234": {
+      "auxiliary": false,
+      "key": "ud1234",
+      "note": "S_4 = |UD_2((1,2,3,4))|",
+      "ratio": null,
+      "raw": "62",
+      "tex": "62",
+      "word": "sixty-two"
+    },
+    "ud13": {
+      "auxiliary": false,
+      "key": "ud13",
+      "note": "|UD_2((1,3))|",
+      "ratio": null,
+      "raw": "14",
+      "tex": "14",
+      "word": "fourteen"
+    },
+    "ud22": {
+      "auxiliary": false,
+      "key": "ud22",
+      "note": "|UD_2((2,2))|",
+      "ratio": null,
+      "raw": "12",
+      "tex": "12",
+      "word": "twelve"
+    },
+    "ud222": {
+      "auxiliary": false,
+      "key": "ud222",
+      "note": "|UD_2((2,2,2))|",
+      "ratio": null,
+      "raw": "24",
+      "tex": "24",
+      "word": "twenty-four"
+    },
+    "woryna105": {
+      "auxiliary": false,
+      "key": "woryna105",
+      "note": "",
+      "ratio": null,
+      "raw": "3/5",
+      "tex": "\\tfrac{3}{5}",
+      "word": null
+    },
+    "woryna54": {
+      "auxiliary": false,
+      "key": "woryna54",
+      "note": "",
+      "ratio": null,
+      "raw": "2/5",
+      "tex": "\\tfrac{2}{5}",
+      "word": null
+    },
+    "woryna65": {
+      "auxiliary": false,
+      "key": "woryna65",
+      "note": "",
+      "ratio": null,
+      "raw": "1/3",
+      "tex": "\\tfrac{1}{3}",
+      "word": null
+    },
+    "woryna85": {
+      "auxiliary": false,
+      "key": "woryna85",
+      "note": "",
+      "ratio": null,
+      "raw": "1/2",
+      "tex": "\\tfrac{1}{2}",
+      "word": null
+    },
+    "xi105": {
+      "auxiliary": false,
+      "key": "xi105",
+      "note": "",
+      "ratio": null,
+      "raw": "49/100",
+      "tex": "\\tfrac{49}{100}",
+      "word": null
+    },
+    "xi25": {
+      "auxiliary": false,
+      "key": "xi25",
+      "note": "Theorem 4 exact value xi_{2,5}",
+      "ratio": null,
+      "raw": "1/160",
+      "tex": "\\tfrac{1}{160}",
+      "word": null
+    },
+    "xi25Inline": {
+      "auxiliary": false,
+      "key": "xi25Inline",
+      "note": "Inline 1/160",
+      "ratio": null,
+      "raw": "1/160",
+      "tex": "1/160",
+      "word": null
+    },
+    "xi54": {
+      "auxiliary": false,
+      "key": "xi54",
+      "note": "",
+      "ratio": null,
+      "raw": "9/25",
+      "tex": "\\tfrac{9}{25}",
+      "word": null
+    },
+    "xi65": {
+      "auxiliary": false,
+      "key": "xi65",
+      "note": "",
+      "ratio": null,
+      "raw": "1/4",
+      "tex": "\\tfrac{1}{4}",
+      "word": null
+    },
+    "xi85": {
+      "auxiliary": false,
+      "key": "xi85",
+      "note": "",
+      "ratio": null,
+      "raw": "25/64",
+      "tex": "\\tfrac{25}{64}",
+      "word": null
+    }
+  }
+}
