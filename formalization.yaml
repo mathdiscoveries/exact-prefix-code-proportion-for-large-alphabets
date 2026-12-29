@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Exact infimum of the prefix-code proportion for alphabets with at least as many letters as words, and for five binary words"
-  description: "Over a b-letter alphabet (b >= 2), write rho_b(L) = |PR_b(L)| / |UD_b(L)| for the share of prefix codes among uniquely decodable codes with admissible length profile L = (a_1, ..., a_m), and let xi_{b,m} = inf_L rho_b(L). Woryna (2018) asked for the exact value of xi_{b,m} for b >= 2 and m >= 3. We settle this exact-value question for all b >= m >= 2 and for (b, m) = (2, 5): whenever b >= m, xi_{b,m} = min_{1 <= j <= m-1} (1 - j/b)^{m-j}, and this formula equals xi_{b,m} if and only if b >= m. For five binary words, xi_{2,5} = 1/160. We also prove a longest-word reduction, an iterated core bound, binary bounds giving xi_{2,m} < 1/m! for m >= 5, and general slack bounds; apart from (2, 3) and (2, 5), 2 <= b < m stays open. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page and archive: https://mathdiscoveries.org/results/exact-prefix-code-proportion-for-large-alphabets"
+  description: "Over a b-letter alphabet (b >= 2), write rho_b(L) = |PR_b(L)| / |UD_b(L)| for the share of prefix codes among uniquely decodable codes with admissible length profile L = (a_1, ..., a_m), and let xi_{b,m} = inf_L rho_b(L). Woryna (2018) asked for the exact value of xi_{b,m} for b >= 2 and m >= 3. We settle this exact-value question for all b >= m >= 2 and for (b, m) = (2, 5): whenever b >= m, xi_{b,m} = min_{1 <= j <= m-1} (1 - j/b)^{m-j}, and this formula equals xi_{b,m} if and only if b >= m. For five binary words, xi_{2,5} = 1/160. We also prove a longest-word reduction, an iterated core bound, binary bounds giving xi_{2,m} < 1/m! for m >= 5, and general slack bounds; among 2 <= b < m, only (2, 5) is settled by this formalization (Woryna 2020 settled (2, 3), not formalized here). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page and archive: https://mathdiscoveries.org/results/exact-prefix-code-proportion-for-large-alphabets"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -12,7 +12,7 @@ project:
 
 classification:
   arxiv: ["math.CO", "cs.IT"]
-  msc2020: ["94A45", "68R15"]
+  msc2020: ["94A45", "68R15", "05A15"]
 
 sources:
   - title: "Exact infimum of the prefix-code proportion for alphabets with at least as many letters as words, and for five binary words"
@@ -24,30 +24,89 @@ sources:
     relationship: formalizes
     author_endorsement: participated
     note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/exact-prefix-code-proportion-for-large-alphabets."
+  - title: "On the ratio of prefix codes to all uniquely decodable codes with a given length distribution"
+    authors:
+      - "A. Woryna"
+    id: "https://doi.org/10.1016/j.dam.2018.02.026"
+    type: paper
+    location: "Discrete Appl. Math. 244 (2018), 205--213 (arXiv:1804.02531)"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "Woryna defines xi_{b,m} and poses the exact-value question for b >= 2 and m >= 3 (arXiv:1804.02531, p. 5). C1 (theoremA) extends Corollary 5 from m = 2 to b >= m >= 2. Its upper bound extends the j = m - 1 construction of Theorem 4 to all 1 <= j < m. Lean proves a one-word recurrence for the prefix count in formula (3) via pr_cons. C10 uses the slack bound of Proposition 1 via leastSlack_le. C8 extends the binary lower bound of Theorem 2 to admissible binary profiles with repeated lengths for m >= 2."
   - title: "On the set of uniquely decodable codes with a given sequence of code word lengths"
     authors:
       - "A. Woryna"
     id: "https://arxiv.org/abs/1608.08381"
     type: paper
     location: "Discrete Math. 340 (2017), no. 2, 51--57"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). formula (1) for $. Published/alternate record: https://doi.org/10.1016/j.dam.2018.02.026. Preprint: https://arxiv.org/abs/1804.02531 (arXiv:1804.02531)."
+    note: "Woryna gives the ordered-tuple convention and the exact prefix-code count. Lean derives the recurrence for adding a longest word in prN_opt and pr_cons. For a single long word and otherwise unit lengths, C1 (theoremA) uses an inequality in place of the separate exact UD count."
   - title: "On the proportion of prefix codes in the set of three-element codes"
     authors:
       - "A. Woryna"
     id: "https://arxiv.org/abs/2005.00301"
     type: paper
     location: "Discrete Math. 343 (2020), no. 8, 111939"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "C1 (theoremA) extends Woryna’s three-word result for b >= 3 to b >= m >= 2. At m = 3 the minimum simplifies to 1 - 2/b. Woryna’s separate value xi_{2,3} = 1/6 lies outside C1."
+  - title: "Two properties of prefix codes and uniquely decodable codes"
+    authors:
+      - "J. Xu"
+      - "Z. Zheng"
+      - "K. Tian"
+      - "M. Chen"
+    id: "https://doi.org/10.1007/s10623-023-01253-1"
+    type: paper
+    location: "Des. Codes Cryptogr. 91 (2023), 3321--3330"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "The paper credits Lemma 2 for the counting step |UD| <= |I|. In the proof of C1, udN_le_prN_const derives the equal-length bound directly by applying unique decodability to singleton index lists. Theorem 2 gives a separate lower bound for D/2-sequences (even D, m >= 3)."
+  - title: "Each regular code is included in a maximal regular code"
+    authors:
+      - "A. Ehrenfeucht"
+      - "G. Rozenberg"
+    id: "https://doi.org/10.1051/ita/1986200100891"
+    type: paper
+    location: "RAIRO Inform. Théor. Appl. 20 (1986), no. 1, 89--96"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "The proofs of C5 and C6 adapt the unbordered-word construction of Theorem 1 and Claim 1. Lean splits a factorization in ext_injective, allowing proper borders and common factors shorter than k for k >= 1 and 3k <= |w| + 2. The estimate card_not_extending_le bounds the number of failed extensions."
+  - title: "Full decodable code-word sets"
+    authors:
+      - "M. P. Schützenberger"
+      - "R. S. Marcus"
+    id: "https://doi.org/10.1109/tit.1959.1057477"
+    type: paper
+    location: "IRE Trans. Inform. Theory 5 (1959), no. 1, 12--15"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "The proofs of C5 and C6 adapt the unbordered extension word of Theorem IV. Lean uses a common length threshold for proper borders and shared factors in ext_injective, then bounds the number of failed extensions in card_not_extending_le."
+  - title: "Two inequalities implied by unique decipherability"
+    authors:
+      - "B. McMillan"
+    id: "https://doi.org/10.1109/tit.1956.1056818"
+    type: paper
+    location: "IRE Trans. Inform. Theory 2 (1956), no. 4, 115--116"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "For C12 (admissibility_iffs), kr_le_one_of_injective transfers the Kraft–McMillan inequality from Mathlib’s IsUniquelyDecodable theorem for sets to finite indexed tuples. This gives the necessary Kraft bound for uniquely decodable codes over alphabets of size at least two."
+  - title: "Quadratic bounds for uncompletable words and matrix mortality"
+    authors:
+      - "R. Chandelkar"
+      - "S. S. Chadha"
+    id: "https://arxiv.org/abs/2609.30817"
+    type: paper
+    location: "arXiv:2609.30817 (2026)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source settling the three-word case (xi_{b,3} = 1 - 2/b for b >= 3 and xi_{2,3} = 1/6)."
-
+    note: "Related work found in the prior-work search: a quadratic bound on the length of an uncompletable word for an incomplete uniquely decipherable code. It bears on the extension lemma, not on the prefix-code ratio (abstract read only)."
 
 related_formalizations: []
 
 status:
-  scope: "12 of 12 main claims exact in pure-kernel Lean 4 + Mathlib (zero sorry, zero native_decide, standard axioms only): Theorems 1, 4, 5, 6, 8, 10; Propositions 2, 11, 12; Corollaries 3, 9; and Lemma 7."
+  scope: "All 12 compared theorems (4 headline main claims — Theorem 1, Proposition 2, Corollary 3, Theorem 4 — and 8 supporting claims — Theorems 5, 6, 8, 10, Lemma 7, Corollary 9, and Propositions 11, 12) are exact in pure-kernel Lean 4 + Mathlib (zero sorry in Solution.lean and the audited library, zero native_decide, standard axioms only; Challenge.lean holds the intentional Palomar Comparator sorry placeholders). Note on theorem numbering: this file uses sequential companion-paper labels, whereas docstrings in Challenge.lean and scope.covered_claims in ExactPrefixCodeProportionForLargeAlphabets/fidelity.json retain earlier labels where Theorem A = theoremA (Theorem 1 here), Proposition S = propositionS_sign/propositionS_iff (Proposition 2/Corollary 3 here), Theorem B = theoremB (Theorem 4 here), Theorem R = theoremR (Theorem 5 here), Theorem 1 = theoremOne (Theorem 6 here), Theorem 4 = theoremFour_count/theoremFour_bounds/theoremFour_factorial (Lemma 7/Theorem 8/Corollary 9 here), and Theorem 6 = theoremSix (Theorem 10 here); the Lean declaration identifiers in alignment.theorems and comparator.json are authoritative."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -57,14 +116,14 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "AI systems for mathematical discovery and Lean 4 formalization."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with the Lean 4 kernel (lake build and ExactPrefixCodeProportionForLargeAlphabets/Verify.lean); independent Palomar Comparator checking of Solution.lean against Challenge.lean takes place in the Palomar submission pipeline after submission. Specific AI model identities/versions and raw prompt/session transcripts are unrecorded in sanitized reader exports where models is empty."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
-      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while mechanical proof checking recorded in this archive was performed by the Lean 4 kernel (lake build and ExactPrefixCodeProportionForLargeAlphabets/Verify.lean)."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build and ExactPrefixCodeProportionForLargeAlphabets/Verify.lean axiom checks) performed the mechanical proof checking recorded in this archive; independent Palomar Comparator checking of Solution.lean against Challenge.lean takes place in the Palomar submission pipeline after submission. Specific AI model identities/versions and raw prompt/session transcripts are unrecorded in sanitized reader exports where models is empty. No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "None."
@@ -72,8 +131,8 @@ fidelity:
 review:
   status: agent-reviewed
   reviewers:
-    - "AI systems (automated review)"
-  notes: "Checked via ExactPrefixCodeProportionForLargeAlphabets/Verify.lean (zero sorry, zero native_decide, standard axioms only). No human mathematician has yet refereed the proof."
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: "Checked via ExactPrefixCodeProportionForLargeAlphabets/Verify.lean (zero sorry, zero native_decide, standard axioms only in Solution.lean and the audited library; Challenge.lean holds the intentional Palomar Comparator sorry placeholders). Independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission. An automated statement-fidelity assessment mapped the 12 formal Lean theorem statements (4 headline main claims and 8 supporting claims) against their informal mathematical statements; the pinned ExactPrefixCodeProportionForLargeAlphabets/fidelity.json records the claim-mapping ledger, hypothesis-satisfiability check references, and domain/quantifier signoffs. No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "ExactPrefixCodeProportionForLargeAlphabets"
@@ -83,24 +142,24 @@ alignment:
     - name: "admissibility_iffs"
       informal: "Proposition 12 (Kraft-McMillan admissibility): UD_b(L) nonempty iff PR_b(L) nonempty iff K_b(L) <= 1."
     - name: "theoremA"
-      informal: "Theorem 1 (exact infimum for b >= m): xi_{b,m} = min_{1 <= j <= m-1} (1 - j/b)^{m-j} for all b >= m >= 2."
+      informal: "Theorem 1 [C1; Challenge.lean docstring: Theorem A] (exact infimum for b >= m): xi_{b,m} = min_{1 <= j <= m-1} (1 - j/b)^{m-j} for all b >= m >= 2."
     - name: "propositionS_sign"
-      informal: "Proposition 2 (sign breakdown below b = m): for m >= 3 and 2 <= b <= m - 1, the printed minimum is <= 0 < xi_{b,m}."
+      informal: "Proposition 2 [C2; Challenge.lean docstring: Proposition S, part 1] (sign breakdown below b = m): for m >= 3 and 2 <= b <= m - 1, the printed minimum is <= 0 < xi_{b,m}."
     - name: "propositionS_iff"
-      informal: "Corollary 3 (sharp validity threshold): for all b, m >= 2, the printed minimum equals xi_{b,m} iff b >= m."
+      informal: "Corollary 3 [C3; Challenge.lean docstring: Proposition S, part 2] (sharp validity threshold): for all b, m >= 2, the printed minimum equals xi_{b,m} iff b >= m."
     - name: "theoremB"
-      informal: "Theorem 4 (five binary words): xi_{2,5} = 1/160."
+      informal: "Theorem 4 [C4; Challenge.lean docstring: Theorem B] (five binary words): xi_{2,5} = 1/160."
     - name: "theoremR"
-      informal: "Theorem 5 (longest-word reduction): xi_{b,m+1} = inf { (1 - K_b(L)) rho_b(L) : |L| = m, K_b(L) < 1 }."
+      informal: "Theorem 5 [C5; Challenge.lean docstring: Theorem R] (longest-word reduction): for b >= 2 and m >= 1, xi_{b,m+1} = inf { (1 - K_b(L)) rho_b(L) : |L| = m, K_b(L) < 1 }."
     - name: "theoremOne"
-      informal: "Theorem 6 (iterated core bound): xi_{b,|P|+t} <= (1 - K_b(P))^t rho_b(P) for nonempty P with K_b(P) < 1 and t >= 1."
+      informal: "Theorem 6 [C6; Challenge.lean docstring: Theorem 1] (iterated core bound): xi_{b,|P|+t} <= (1 - K_b(P))^t rho_b(P) for nonempty P with K_b(P) < 1 and t >= 1."
     - name: "theoremFour_count"
-      informal: "Lemma 7 (binary staircase cardinality): S_j = |UD_2((1, 2, ..., j))| >= 2^j for every j >= 1."
+      informal: "Lemma 7 [C7; Challenge.lean docstring: Theorem 4] (binary staircase cardinality): S_j = |UD_2((1, 2, ..., j))| >= 2^j for every j >= 1."
     - name: "theoremFour_bounds"
-      informal: "Theorem 8 (two-sided binary bounds): 2^{-m(m-1)/2} <= xi_{2,m} <= min_{1 <= j < m} 2^{-j(m-1-j)} / S_j <= 2^{-floor(m^2/4)}."
+      informal: "Theorem 8 [C8; Challenge.lean docstring: Theorem 4] (two-sided binary bounds): for m >= 2, 2^{-m(m-1)/2} <= xi_{2,m} <= min_{1 <= j < m} 2^{-j(m-1-j)} / S_j <= 2^{-floor(m^2/4)}."
     - name: "theoremFour_factorial"
-      informal: "Corollary 9 (sub-factorial binary decay): xi_{2,m} < 1/m! for every m >= 5."
+      informal: "Corollary 9 [C9; Challenge.lean docstring: Theorem 4] (sub-factorial binary decay): xi_{2,m} < 1/m! for every m >= 5."
     - name: "theoremSix"
-      informal: "Theorem 10 (general slack and comb bounds): prod_{i=1}^{m-1} s_{b,i} <= xi_{b,m} <= b^{-k(m - (b-1)k)} for (b - 1)k < m."
+      informal: "Theorem 10 [C10; Challenge.lean docstring: Theorem 6] (general slack and comb bounds): prod_{i=1}^{m-1} s_{b,i} <= xi_{b,m} <= b^{-k(m - (b-1)k)} for b >= 2, m >= 1 and integers k >= 0 with (b - 1)k < m."
 
 acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to A. Woryna and cited authors in sources."

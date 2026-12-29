@@ -17,7 +17,8 @@ namespace ExactPrefixCodeProportionForLargeAlphabets
 
 variable {α ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- Index sequences of total length `l`, at most `n` indices. -/
+/-- For positive lengths `L` and `l ≤ n`, `comps L n l` collects the index sequences
+of total length `l`. The recursion allows at most `n` indices. -/
 def comps (L : ι → ℕ) : ℕ → ℕ → Finset (List ι)
   | 0, l => if l = 0 then {[]} else ∅
   | n + 1, l => if l = 0 then {[]} else
@@ -100,8 +101,8 @@ theorem card_comps_le {L : ι → ℕ} (hL : ∀ i, 0 < L i) {β : ℝ} (hβ : 1
         _ ≤ β ^ l * 1 := by gcongr
         _ = β ^ l := mul_one _
 
-/-- A factor of a product lies in a product that overshoots it by less than
-one word at each end. -/
+/-- A nonempty factor of a product has a covering product with at most `R`
+extra letters at each end, where `R` bounds every word length. -/
 theorem exists_short_cover {c : ι → List α} {R : ℕ} (hR : ∀ i, (c i).length ≤ R)
     {v : List α} (hv : v ≠ []) :
     ∀ s : List ι, v <:+: cat c s → ∃ (s' : List ι) (l r : List α),
@@ -145,7 +146,8 @@ theorem exists_short_cover {c : ι → List α} {R : ℕ} (hR : ∀ i, (c i).len
 
 variable [DecidableEq α]
 
-/-- A finite set containing all length-`k` factors of products. -/
+/-- For `k ≥ 1` and word lengths in `[1,R]`, this finite set contains all
+length-`k` factors of products. -/
 def factors (c : ι → List α) (R k : ℕ) : Finset (List α) :=
   (Finset.range (R + 1)).biUnion fun p =>
     (Finset.range (2 * R + 1)).biUnion fun e =>

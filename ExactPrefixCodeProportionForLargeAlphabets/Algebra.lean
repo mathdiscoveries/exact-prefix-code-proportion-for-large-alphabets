@@ -86,7 +86,7 @@ theorem bonferroni_two (r : ℕ) (y : ℝ) (h0 : 0 ≤ y) (h1 : y ≤ 1) :
     push_cast
     nlinarith
 
-/-- Differences of powers grow with the exponent. -/
+/-- The difference of squares supplies a lower bound for the denominator in `phi_ge`. -/
 theorem sq_sub_sq_le (B J : ℝ) (hJ : 0 ≤ J) (hB : 1 ≤ B) (hJB : J ≤ B) :
     ∀ n : ℕ, B ^ 2 - J ^ 2 ≤ B ^ (n + 2) - J ^ (n + 2) := by
   intro n

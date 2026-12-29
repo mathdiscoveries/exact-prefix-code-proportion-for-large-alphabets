@@ -20,7 +20,8 @@ namespace ExactPrefixCodeProportionForLargeAlphabets
 
 open scoped BigOperators
 
-/- We label an alphabet of size b by Fin b. All results about b assume b ≥ 2.
+/- We label an alphabet of size b by Fin b. The paper's numbered results
+   about b assume or imply b ≥ 2. Some helper identities hold for every natural b.
    Real infima of empty sets and real quotients with zero denominator have value zero.
    Natural subtraction truncates at zero. Exponent differences below are nonnegative
    on their stated ranges. The difference in the base of the printed formula is real. -/

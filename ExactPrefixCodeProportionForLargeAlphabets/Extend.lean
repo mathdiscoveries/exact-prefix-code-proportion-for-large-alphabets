@@ -30,8 +30,10 @@ public import Mathlib.Tactic.FunProp
 
 set_option autoImplicit false
 
-/-! Lemma 2, combinatorial half: a word without long borders and without long
-factors of `C^*` extends a uniquely decodable tuple `C`. -/
+/-! Lemma 2, combinatorial half. Let `C` be uniquely decodable and let `k ≥ 1`
+satisfy `3 * k ≤ w.length + 2`. If `w` has no proper border of length at least
+`k` and shares no factor of length at least `k` with a product in `C^*`,
+adjoining `w` preserves unique decodability. -/
 
 @[expose] public section
 

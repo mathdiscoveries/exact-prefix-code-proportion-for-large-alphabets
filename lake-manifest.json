@@ -111,7 +111,7 @@
       "configFile": "lakefile.toml"
     }
   ],
-  "name": "exact_prefix_code_proportion_for_large_alphabets",
+  "name": "ExactPrefixCodeProportionForLargeAlphabets",
   "lakeDir": ".lake",
   "fixedToolchain": false
 }

@@ -165,7 +165,7 @@ theorem xi_isGLB {b m : ℕ} (hb : 2 ≤ b) (hm : 1 ≤ m) :
     rw [rho_eq]
     exact ρ_nonneg b _
 
-/-- On admissible profiles the denominator of `rho` is not zero. -/
+/-- For b ≥ 2 and an admissible profile, the denominator of `rho` is positive. -/
 theorem ncard_udCodes_pos {b : ℕ} (hb : 2 ≤ b) {L : Profile} (h : Admissible b L) :
     0 < (udCodes b L).ncard := by
   rw [Admissible, kraft_eq] at h

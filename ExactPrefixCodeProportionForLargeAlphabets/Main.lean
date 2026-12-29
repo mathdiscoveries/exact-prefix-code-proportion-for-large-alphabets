@@ -20,8 +20,9 @@ literature read, the range `2 ≤ b < m` remains open apart from `(2, 3)`
 attainment, non-attainment or uniqueness of minimizing profiles.
 
 Credits, as in the companion paper.
-* Woryna 2018 (arXiv:1804.02531): Theorem 4 has the `j = m-1` term of Theorem A
-  as an upper bound, from the same profiles; Corollary 5 is the case `m = 2`;
+* Woryna 2018 (arXiv:1804.02531): for `b ≥ m ≥ 2`, Theorem 4 gives the
+  `j = m-1` term of Theorem A as an upper bound from the same profiles,
+  with `m-1` initial lengths equal to one and one long word. Corollary 5 is the case `m = 2`;
   formula (3) is the count of prefix codes; Proposition 1 is the least slack
   used in Theorem 6; Theorem 2 has `2^{-m(m-1)/2}` for distinct lengths.
 * Woryna 2017 (arXiv:1608.08381): the exact count of uniquely decodable codes

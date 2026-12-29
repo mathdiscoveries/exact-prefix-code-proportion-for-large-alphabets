@@ -9,7 +9,9 @@ public import ExactPrefixCodeProportionForLargeAlphabets.Count
 
 set_option autoImplicit false
 
-/-! The limit in Corollary 2.1: almost every long word extends `c`. -/
+/-! For a finite uniquely decodable tuple `c` of positive-length words over a
+finite alphabet of size at least two, with Kraft sum strictly below one, the
+fraction of length-`N` words extending `c` tends to one (Corollary 2.1). -/
 
 @[expose] public section
 

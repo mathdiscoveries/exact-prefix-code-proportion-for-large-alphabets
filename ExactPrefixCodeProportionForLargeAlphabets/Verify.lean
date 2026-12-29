@@ -7,8 +7,11 @@ module
 
 public import ExactPrefixCodeProportionForLargeAlphabets
 
-/-! Axiom footprints: every public theorem in the library import closure
-uses only `propext`, `Classical.choice` and `Quot.sound`. -/
+/-! Axiom footprints: the 245 explicitly listed public theorems in
+`ExactPrefixCodeProportionForLargeAlphabets` (excluding public non-theorem
+declarations such as definitions/structures/instances and compiler-generated
+auxiliary theorems such as `*.eq_1`) use only `propext`, `Classical.choice`,
+and `Quot.sound`. -/
 
 #print axioms ExactPrefixCodeProportionForLargeAlphabets.Dangling.injective
 #print axioms ExactPrefixCodeProportionForLargeAlphabets.Dangling.no_match

@@ -22,7 +22,8 @@ namespace ExactPrefixCodeProportionForLargeAlphabets
 
 open scoped BigOperators
 
-/- We label an alphabet of size b by Fin b. All results about b assume b ≥ 2.
+/- We label an alphabet of size b by Fin b. The paper's numbered results
+   about b assume or imply b ≥ 2. Some helper identities hold for every natural b.
    Real infima of empty sets and real quotients with zero denominator have value zero.
    Natural subtraction truncates at zero. Exponent differences below are nonnegative
    on their stated ranges. The difference in the base of the printed formula is real. -/
@@ -100,7 +101,8 @@ theorem theoremR {b m : ℕ} (hb : 2 ≤ b) (hm : 1 ≤ m) :
       sInf {x : ℝ | ∃ L : Profile, (L.size : ℕ) = m ∧ kraft b L < 1 ∧
         x = (1 - kraft b L) * rho b L} := by sorry
 
-/-- Theorem 1 bounds the infimum after adding t ≥ 1 words to the size of a nonempty profile. -/
+/-- Theorem 1 gives an upper bound on the infimum for `|P| + t` words when `b ≥ 2`,
+`P` is a nonempty profile with Kraft sum strictly below one, and `t ≥ 1`. -/
 theorem theoremOne {b t : ℕ} (hb : 2 ≤ b) (P : Profile) (hP : kraft b P < 1) (ht : 1 ≤ t) :
     xi b ((P.size : ℕ) + t) ≤ (1 - kraft b P) ^ t * rho b P := by sorry
 

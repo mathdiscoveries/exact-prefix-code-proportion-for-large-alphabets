@@ -10,8 +10,9 @@ public import Mathlib.Data.List.GetD
 
 set_option autoImplicit false
 
-/-! The two finite counts of Theorem B, by kernel evaluation of explicit
-collisions and explicit sets of dangling suffixes. -/
+/-! Theorem B uses the exact binary UD count of 20 for `(3,2,1)` and an
+upper bound of 160 for `(4,3,2,1)`. The kernel checks collision tests for both
+profiles and dangling suffix certificates for the first. -/
 
 @[expose] public section
 

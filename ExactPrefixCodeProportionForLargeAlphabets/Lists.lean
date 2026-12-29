@@ -19,7 +19,7 @@ noncomputable def ud (b : ℕ) (l : List ℕ) : ℝ := udN b l.get
 noncomputable def pr (b : ℕ) (l : List ℕ) : ℝ := prN b l.get
 noncomputable def K (b : ℕ) (l : List ℕ) : ℝ := kr b l.get
 noncomputable def ρ (b : ℕ) (l : List ℕ) : ℝ := pr b l / ud b l
-/-- Number of index sequences of total length `N`. -/
+/-- For a list of positive lengths, the number of index sequences of total length `N`. -/
 def cN (l : List ℕ) (N : ℕ) : ℕ := (comps l.get N N).card
 
 /-- All lengths positive. -/
