@@ -4,10 +4,11 @@ Theorem numbers below are the printed numbers of the manuscript: Theorem 1
 (large alphabets, tex label thm:A), Theorem 4 (five binary words, thm:B),
 Lemma 7, Theorem 8 and Corollary 9 (binary bounds), Theorem 10 (general
 slack and comb bounds). The Lean declarations keep their original library names
-(theoremA, theoremB, theoremFour_*, theoremSix); README.md maps them.
+(theoremA, theoremB, theoremFour_*, theoremSix); the Lean package's
+formalization.yaml maps them.
 
-Every computed number printed in the manuscript is derived here using exact
-integer and rational arithmetic (no floats decide any check, and this script
+Every number that the manuscript takes from numbers.gen.tex is derived
+here using exact integer and rational arithmetic (no floats decide any check, and this script
 never reads the manuscript source).
 
 Groups:
@@ -17,10 +18,11 @@ Groups:
    Theorem 4 (xi_{2,5} = 1/160).
 3. Exact Theorem 1 evaluations min_{1<=j<=m-1} (1 - j/b)^(m-j), minimizers j*,
    comparison with Woryna's j = m - 1 bound (Theorem 4 of Woryna 2018), and
-   verification of the j = m - 2 vs j = m - 1 dominance for m >= 4, b >= m.
-4. Exact binary bounds of Theorem 8 and Corollary 9 (m = 2..10), sub-factorial comparison
-   2^(-3(m-4))/20 < 1/m! for m = 5..9, and 2^25 > 10!.
-5. Exact Theorem 10 slack factors s_{b,i} and small-alphabet comparisons.
+   the j = m - 2 vs j = m - 1 comparison on the grid 4 <= m <= 30, m <= b <= 80.
+4. Corollary 9: the j = 3 bound 2^(-3(m-4))/20 of Theorem 8 against 1/m!
+   for m = 5..9, and 2^25 > 10!.
+5. Four sample Theorem 10 slack factors s_{b,i}, and the comparisons with
+   Woryna (2018) Theorems 2 and 3 for 2 <= b <= 8, 2 <= m <= 10.
 6. Verbatim execution of the Section 1 Python witness box.
 """
 
