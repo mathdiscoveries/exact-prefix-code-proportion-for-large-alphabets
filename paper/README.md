@@ -5,8 +5,8 @@ These are the programs of the paper, with the files they read and write. The Lea
 | Program | What it does | Named in | Time |
 | --- | --- | --- | --- |
 | `paper/compute.py` | Hermetic exact computation script for the Woryna prefix-code proportion manuscript. | Sections 1, 3, 4, 7 | 1 s |
-| `paper/figures/make_discovery_architecture.py` | Generate the Section 1 Discovery and Proof Architecture figure (300 DPI). | not named in the text | 2 s |
-| `paper/figures/make_hero.py` | Generate the page-1 wide hero banner (300 DPI, 1:1 print scale). | not named in the text | 1 s |
+| `paper/figures/make_discovery_architecture.py` | Generate the Section 1 Discovery and Proof Architecture figure (300 DPI). | Section 7 | 2 s |
+| `paper/figures/make_hero.py` | Generate the page-1 wide hero banner (300 DPI, 1:1 print scale). | Section 7 | 1 s |
 | `paper/ouropen_emit.py` | Record computed values for the paper. | not named in the text | used by `compute.py` |
 
 ## What rests on a program
@@ -23,7 +23,7 @@ A folder that the paper names is here inside `paper/`: `figures/` is `paper/figu
 
 The paper also names files that are not here. Not complete, or not here at all: `figures/`.
 
-These files belong to the edition 2026-12-29-v10 of the paper.
+These files belong to the edition 2026-12-29-v11 of the paper.
 
 ## Checksums
 
