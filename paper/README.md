@@ -19,7 +19,11 @@ Go to the folder of a program and start it there with `python3`. The programs wi
 The timed runs used Python 3.11.2.
 The Python import scan found matplotlib, numpy.
 
-These files belong to the edition 2026-12-29-v9 of the paper.
+A folder that the paper names is here inside `paper/`: `figures/` is `paper/figures/`.
+
+The paper also names files that are not here. Not complete, or not here at all: `figures/`.
+
+These files belong to the edition 2026-12-29-v10 of the paper.
 
 ## Checksums
 
