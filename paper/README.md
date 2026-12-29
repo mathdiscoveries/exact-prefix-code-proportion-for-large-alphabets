@@ -23,7 +23,7 @@ A folder that the paper names is here inside `paper/`: `figures/` is `paper/figu
 
 The paper also names files that are not here. Not complete, or not here at all: `figures/`.
 
-These files belong to the edition 2026-12-29-v11 of the paper.
+These files belong to the edition 2026-12-29-v12 of the paper.
 
 ## Checksums
 
