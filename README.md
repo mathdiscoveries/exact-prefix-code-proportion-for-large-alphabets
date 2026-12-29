@@ -1,4 +1,4 @@
-# Exact infimum of the prefix-code proportion for alphabets with at least as many letters as words, and for five binary words
+# Exact infimum of the prefix-code proportion for large alphabets and five binary words
 
 Lean 4 + Mathlib formalization packaged for the Palomar Registry.
 
