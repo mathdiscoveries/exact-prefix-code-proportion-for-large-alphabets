@@ -5,7 +5,7 @@
       "orcid": "0000-0001-6221-9014"
     }
   ],
-  "title": "Exact infimum of the prefix-code proportion for large alphabets and five binary words",
+  "title": "Exact infima of the prefix-code proportion",
   "description": "Lean 4 + Mathlib formalization (exact-prefix-code-proportion-for-large-alphabets; 12 compared theorems: 4 headline main claims and 8 supporting claims; zero sorry in Solution.lean and the audited library, zero native_decide, standard axioms only; Challenge.lean holds the 12 intentional Palomar Comparator sorry placeholders). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/exact-prefix-code-proportion-for-large-alphabets",
   "upload_type": "software",
   "access_right": "open",

@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Exact infimum of the prefix-code proportion for large alphabets and five binary words"
+  name: "Exact infima of the prefix-code proportion"
   description: "Over a b-letter alphabet (b >= 2), write rho_b(L) = |PR_b(L)| / |UD_b(L)| for the share of prefix codes among uniquely decodable codes with admissible length profile L = (a_1, ..., a_m), and let xi_{b,m} = inf_L rho_b(L). Woryna (2018) asked for the exact value of xi_{b,m} for b >= 2 and m >= 3. We settle this exact-value question for all b >= m >= 2 and for (b, m) = (2, 5): whenever b >= m, xi_{b,m} = min_{1 <= j <= m-1} (1 - j/b)^{m-j}, and this formula equals xi_{b,m} if and only if b >= m. For five binary words, xi_{2,5} = 1/160. We also prove a longest-word reduction, an iterated core bound, binary bounds giving xi_{2,m} < 1/m! for m >= 5, and general slack bounds; among 2 <= b < m, only (2, 5) is settled by this formalization (Woryna 2020 settled (2, 3), not formalized here). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page and archive: https://mathdiscoveries.org/results/exact-prefix-code-proportion-for-large-alphabets"
   authors:
     - "Tyler B. Hughes"
@@ -15,7 +15,7 @@ classification:
   msc2020: ["94A45", "68R15", "05A15"]
 
 sources:
-  - title: "Exact infimum of the prefix-code proportion for large alphabets and five binary words"
+  - title: "Exact infima of the prefix-code proportion"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.24748807"
