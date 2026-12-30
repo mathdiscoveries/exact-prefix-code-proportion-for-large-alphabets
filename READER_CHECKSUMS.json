@@ -700,15 +700,15 @@
     },
     {
       "path": "ExactPrefixCodeProportionForLargeAlphabets/fidelity.json",
-      "source_sha256": "0574cfdfbd739e271e78ba77c4319d5bf3c597949eedfd47569e02448e9cd95f",
-      "source_lines": 536,
-      "reader_sha256": "e1e76f429f8773a280ffedfe22763c31115b09a4ad26a3bf19aff502e3ba6c4f",
-      "reader_lines": 384,
+      "source_sha256": "62e5c50737a26f909434584283ec417a93d3befdcace3ea4a6c53d7d5497f76f",
+      "source_lines": 518,
+      "reader_sha256": "997a6a22a55269b7367698c69d6010aac92b557aae1c14bdcb2eacf4fdeb57ae",
+      "reader_lines": 366,
       "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
     },
     {
       "path": "ExactPrefixCodeProportionForLargeAlphabets/receipt.json",
-      "source_sha256": "2c4a274a15a56f2bd26fd01e3119582355faa99f9da01a67c734be8b137c54ea",
+      "source_sha256": "c7aa63b8c85a8cef2f772e2a5d604f5b289e59091a996fa7a48c2094929118a9",
       "source_lines": 4081,
       "reader_sha256": "daca325847102eed9b9103c6dca4fa8f781cb602c80bb2af31d33d952ca749f7",
       "reader_lines": 2129,
@@ -724,9 +724,9 @@
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "a9536273b5c1da45c7e7c0ce93cfd3921b2424487413844778e17f1d4c722c6d",
+      "source_sha256": "a716be5f4057ef5c803e5818968c2ce1977492c0b3c95150cc7fb5d358a2d375",
       "source_lines": 165,
-      "reader_sha256": "517b47a4ae9bb7895b8cd21935fd705e06e9ebe869ba588ba3b8d4cf2793508b",
+      "reader_sha256": "3d16303ac5dac314d237205ec988ee5da98f77df095f3988f1c53191433034ae",
       "reader_lines": 165,
       "summary": "standalone reader metadata export"
     },

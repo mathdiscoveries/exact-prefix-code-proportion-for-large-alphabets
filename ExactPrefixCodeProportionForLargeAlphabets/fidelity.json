@@ -8,7 +8,7 @@
     "axiom_reports": 245,
     "compared_theorems": 12,
     "supporting": 233,
-    "note": "axiom_reports counts the standalone #print axioms queries in ExactPrefixCodeProportionForLargeAlphabets/Verify.lean, not all declarations in the package. Every queried declaration depends only on propext, Classical.choice, and Quot.sound."
+    "note": "ExactPrefixCodeProportionForLargeAlphabets/Verify.lean runs #print axioms on 245 declarations: the 12 library theorems that prove the statements compared in Challenge.lean and 233 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit."
   },
   "claims": [
     {
@@ -147,107 +147,107 @@
     {
       "declaration": "ExactPrefixCodeProportionForLargeAlphabets.indexMin",
       "kind": "junk_value_api",
-      "justification": "Real sInf in the frozen specification (source-only) acts on the finite image {f j | j : ℕ+, (j : ℕ) < m}, which is nonempty whenever 2 ≤ m (enforced by every theorem calling indexMin directly or via printedMinimum: theoremA, propositionS_sign, propositionS_iff, theoremFour_bounds). The empty-range default 0 for m ≤ 1 is tested by indexMin_one in Sanity.lean."
+      "justification": "InfSet.sInf is taken over {x : R | exists j : N+, (j : N) < m and x = f j}, which is always finite (ExactPrefixCodeProportionForLargeAlphabets.indexMin_bddBelow) and nonempty whenever 2 <= m; every theorem invoking ExactPrefixCodeProportionForLargeAlphabets.indexMin (ExactPrefixCodeProportionForLargeAlphabets.theoremA, ExactPrefixCodeProportionForLargeAlphabets.propositionS_sign, ExactPrefixCodeProportionForLargeAlphabets.propositionS_iff, ExactPrefixCodeProportionForLargeAlphabets.theoremFour_bounds) assumes 2 <= m (or 3 <= m), so the empty-set default 0 is never triggered on any theorem domain."
     },
     {
       "declaration": "ExactPrefixCodeProportionForLargeAlphabets.kraft",
       "kind": "division_operator",
-      "justification": "Real division 1 / (b : ℝ) ^ (L.length i : ℕ) in the frozen specification (source-only) has strictly positive denominator whenever 2 ≤ b, which holds in every theorem invoking kraft or Admissible."
+      "justification": "Real division 1 / (b : R) ^ (L.length i : N) has nonzero denominator whenever 1 <= b; every theorem referencing ExactPrefixCodeProportionForLargeAlphabets.kraft (directly or via ExactPrefixCodeProportionForLargeAlphabets.Admissible and ExactPrefixCodeProportionForLargeAlphabets.xi) assumes or implies 2 <= b, so real division by zero is never reached."
     },
     {
       "declaration": "ExactPrefixCodeProportionForLargeAlphabets.printedMinimum",
       "kind": "division_operator",
-      "justification": "Real division ((j : ℕ) : ℝ) / (b : ℝ) in the frozen specification (source-only) has strictly positive denominator whenever 2 ≤ b (directly in propositionS_sign and propositionS_iff, or via 2 ≤ m ≤ b in theoremA)."
+      "justification": "Real division ((j : N) : R) / (b : R) has nonzero denominator whenever 1 <= b; ExactPrefixCodeProportionForLargeAlphabets.theoremA, ExactPrefixCodeProportionForLargeAlphabets.propositionS_sign, and ExactPrefixCodeProportionForLargeAlphabets.propositionS_iff all assume or imply 2 <= b."
     },
     {
       "declaration": "ExactPrefixCodeProportionForLargeAlphabets.printedMinimum",
       "kind": "nat_truncating_sub",
-      "justification": "Natural subtraction m - (j : ℕ) in the frozen specification (source-only) is evaluated inside indexMin m only for (j : ℕ) < m, so m - (j : ℕ) ≥ 1 never truncates; the base difference 1 - j / b is real subtraction."
+      "justification": "Natural subtraction m - (j : N) occurs inside ExactPrefixCodeProportionForLargeAlphabets.indexMin m, which restricts to j : N+ with (j : N) < m, so 1 <= m - (j : N) and no truncation occurs; the base 1 - ((j : N) : R) / (b : R) uses real subtraction."
     },
     {
       "declaration": "ExactPrefixCodeProportionForLargeAlphabets.propositionS_sign",
       "kind": "nat_truncating_sub",
-      "justification": "Natural subtraction m - 1 in the frozen specification (source-only) occurs under hypothesis 3 ≤ m, so m - 1 ≥ 2 never truncates."
+      "justification": "Natural subtraction m - 1 in hypothesis hbm : b <= m - 1 is guarded by hm : 3 <= m, so m - 1 >= 2 is exact with no truncation."
     },
     {
       "declaration": "ExactPrefixCodeProportionForLargeAlphabets.rho",
       "kind": "division_operator",
-      "justification": "Real division by ((udCodes b L).ncard : ℝ) in the frozen specification (source-only) has strictly positive denominator for every admissible profile under 2 ≤ b (proved by ncard_udCodes_pos in Sanity.lean), which covers all theorem uses (xi, theoremR, theoremOne)."
+      "justification": "Real division by ((ExactPrefixCodeProportionForLargeAlphabets.udCodes b L).ncard : R) has strictly positive denominator whenever 2 <= b and ExactPrefixCodeProportionForLargeAlphabets.Admissible b L (proved in ExactPrefixCodeProportionForLargeAlphabets.ncard_udCodes_pos); all theorems evaluate ExactPrefixCodeProportionForLargeAlphabets.rho on admissible profiles with 2 <= b."
     },
     {
       "declaration": "ExactPrefixCodeProportionForLargeAlphabets.rho",
       "kind": "junk_value_api",
-      "justification": "Set.ncard in the frozen specification (source-only) is applied to subsets of Code b L, which is finite for every b : ℕ and L : Profile, so Set.ncard returns exact finite cardinalities and never hits its infinite-set default 0."
+      "justification": "Set.ncard is applied to subsets of the finite type ExactPrefixCodeProportionForLargeAlphabets.Code b L, so it returns exact finite cardinalities and never triggers the infinite-set default 0."
     },
     {
       "declaration": "ExactPrefixCodeProportionForLargeAlphabets.slack",
       "kind": "division_operator",
-      "justification": "Natural division i / (b - 1) and real division by (b : ℝ) ^ (q + 1) in the frozen specification (source-only) are exact and have strictly positive denominators under 2 ≤ b, which is assumed by theoremSix."
+      "justification": "Natural floor division i / (b - 1) and real division by (b : R) ^ (q + 1) are evaluated in ExactPrefixCodeProportionForLargeAlphabets.theoremSix under hb : 2 <= b, where b - 1 >= 1 gives the exact Euclidean quotient and (b : R) ^ (q + 1) > 0 avoids real division by zero."
     },
     {
       "declaration": "ExactPrefixCodeProportionForLargeAlphabets.slack",
       "kind": "modulo_operator",
-      "justification": "Natural remainder i % (b - 1) in the frozen specification (source-only) has positive divisor b - 1 ≥ 1 under 2 ≤ b (assumed by theoremSix), matching Euclidean division i = q * (b - 1) + r with 0 ≤ r < b - 1."
+      "justification": "Natural modulo i % (b - 1) is evaluated in ExactPrefixCodeProportionForLargeAlphabets.theoremSix under hb : 2 <= b, so b - 1 >= 1 and i % (b - 1) is the exact remainder r with 0 <= r < b - 1."
     },
     {
       "declaration": "ExactPrefixCodeProportionForLargeAlphabets.slack",
       "kind": "nat_truncating_sub",
-      "justification": "Natural subtraction b - 1 in the frozen specification (source-only) does not truncate under 2 ≤ b (assumed by theoremSix), and the numerator (b : ℝ) - (r : ℝ) is real subtraction."
+      "justification": "Natural subtraction b - 1 is evaluated in ExactPrefixCodeProportionForLargeAlphabets.theoremSix under hb : 2 <= b, so b - 1 >= 1 with no truncation; (b : R) - (r : R) in the numerator is real subtraction."
     },
     {
       "declaration": "ExactPrefixCodeProportionForLargeAlphabets.staircaseCount",
       "kind": "junk_value_api",
-      "justification": "Set.ncard in the frozen specification (source-only) is applied to udCodes 2 on the finite ambient type Code 2 ⟨j, ...⟩, so Set.ncard returns the exact finite cardinality for every j : ℕ+."
+      "justification": "Set.ncard is applied to a subset of the finite type ExactPrefixCodeProportionForLargeAlphabets.Code 2 _, so it returns the exact finite cardinality and never triggers the infinite-set default 0."
     },
     {
       "declaration": "ExactPrefixCodeProportionForLargeAlphabets.theoremB",
       "kind": "division_operator",
-      "justification": "Real division 1 / 160 in the frozen specification (source-only) has constant nonzero denominator 160."
+      "justification": "Real division 1 / 160 has constant nonzero denominator 160."
     },
     {
       "declaration": "ExactPrefixCodeProportionForLargeAlphabets.theoremFour_bounds",
       "kind": "division_operator",
-      "justification": "Under 2 ≤ m in the frozen specification (source-only), m * (m - 1) is even so natural division by 2 is exact; natural division m ^ 2 / 4 intentionally represents floor(m^2 / 4); and real denominators 2 ^ (...) and staircaseCount j ≥ 2 ^ j are strictly positive."
+      "justification": "In the exponents, m * (m - 1) / 2 is exact because m * (m - 1) is even and natural floor division m ^ 2 / 4 matches floor(m^2 / 4); real divisions divide by positive powers of 2 and by (ExactPrefixCodeProportionForLargeAlphabets.staircaseCount j : R), which is at least 2 ^ (j : N) > 0 by ExactPrefixCodeProportionForLargeAlphabets.theoremFour_count."
     },
     {
       "declaration": "ExactPrefixCodeProportionForLargeAlphabets.theoremFour_bounds",
       "kind": "nat_truncating_sub",
-      "justification": "Under 2 ≤ m in the frozen specification (source-only), m - 1 ≥ 1 never truncates, and inside indexMin m with (j : ℕ) < m the exponent m - 1 - (j : ℕ) ≥ 0 never truncates."
+      "justification": "Under hm : 2 <= m, m - 1 >= 1 does not truncate; inside ExactPrefixCodeProportionForLargeAlphabets.indexMin m, (j : N) < m implies (j : N) <= m - 1, so m - 1 - (j : N) is non-truncating (reaching 0 at j = m - 1)."
     },
     {
       "declaration": "ExactPrefixCodeProportionForLargeAlphabets.theoremFour_factorial",
       "kind": "division_operator",
-      "justification": "Real division 1 / (Nat.factorial m : ℝ) in the frozen specification (source-only) has strictly positive denominator m! ≥ 1 for all m (and ≥ 120 for 5 ≤ m)."
+      "justification": "Real division 1 / (Nat.factorial m : R) has positive denominator for every m (and >= 120 under hm : 5 <= m)."
     },
     {
       "declaration": "ExactPrefixCodeProportionForLargeAlphabets.theoremOne",
       "kind": "nat_truncating_sub",
-      "justification": "Static-only false positive in the frozen specification (source-only): 1 - kraft b P is real subtraction in ℝ, strictly positive under hypothesis kraft b P < 1; no natural subtraction occurs in theoremOne."
+      "justification": "Static scan flagged 1 - ExactPrefixCodeProportionForLargeAlphabets.kraft b P, which is real subtraction in R rather than natural truncating subtraction (the kernel footgun scan did not flag it); no truncation occurs."
     },
     {
       "declaration": "ExactPrefixCodeProportionForLargeAlphabets.theoremR",
       "kind": "junk_value_api",
-      "justification": "Real sInf in the frozen specification (source-only) acts on a set that is nonempty under 2 ≤ b and 1 ≤ m (witnessed by m words of length m + 1 and by theoremR_witness in Sanity.lean) and bounded below by 0, so it is a genuine greatest lower bound."
+      "justification": "Under hb : 2 <= b and hm : 1 <= m, the set {x : R | exists L, (L.size : N) = m and ExactPrefixCodeProportionForLargeAlphabets.kraft b L < 1 and x = (1 - ExactPrefixCodeProportionForLargeAlphabets.kraft b L) * ExactPrefixCodeProportionForLargeAlphabets.rho b L} is nonempty (witnessed by ExactPrefixCodeProportionForLargeAlphabets.K_replicate_lt and ExactPrefixCodeProportionForLargeAlphabets.theoremR_witness) and bounded below by 0, so InfSet.sInf is a genuine real infimum."
     },
     {
       "declaration": "ExactPrefixCodeProportionForLargeAlphabets.theoremR",
       "kind": "nat_truncating_sub",
-      "justification": "Static-only false positive in the frozen specification (source-only): 1 - kraft b L is real subtraction in ℝ, strictly positive under kraft b L < 1; no natural subtraction occurs in theoremR."
+      "justification": "Static scan flagged 1 - ExactPrefixCodeProportionForLargeAlphabets.kraft b L, which is real subtraction in R rather than natural truncating subtraction (the kernel footgun scan did not flag it); no truncation occurs."
     },
     {
       "declaration": "ExactPrefixCodeProportionForLargeAlphabets.theoremSix",
       "kind": "division_operator",
-      "justification": "Real division 1 / (b : ℝ) ^ (k * (m - (b - 1) * k)) in the frozen specification (source-only) has strictly positive denominator under 2 ≤ b."
+      "justification": "Real division 1 / (b : R) ^ (k * (m - (b - 1) * k)) has strictly positive denominator under hb : 2 <= b."
     },
     {
       "declaration": "ExactPrefixCodeProportionForLargeAlphabets.theoremSix",
       "kind": "nat_truncating_sub",
-      "justification": "Under hypotheses 2 ≤ b, 1 ≤ m, and (b - 1) * k < m in the frozen specification (source-only), the natural subtractions b - 1 ≥ 1, m - 1 ≥ 0, and m - (b - 1) * k ≥ 1 never truncate."
+      "justification": "Under hb : 2 <= b, hm : 1 <= m, and hk : (b - 1) * k < m, all three natural subtractions b - 1 (>= 1), m - 1 (>= 0, giving the empty product 1 at m = 1), and m - (b - 1) * k (>= 1) are exact with no truncation."
     },
     {
       "declaration": "ExactPrefixCodeProportionForLargeAlphabets.xi",
       "kind": "junk_value_api",
-      "justification": "Real sInf in the frozen specification (source-only) is a genuine greatest lower bound whenever 2 ≤ b and 1 ≤ m (proved by xi_isGLB in Sanity.lean), which holds in every theorem referencing xi."
+      "justification": "ExactPrefixCodeProportionForLargeAlphabets.xi_isGLB proves that for all 2 <= b and 1 <= m the set of ratios over admissible profiles of size m is nonempty and bounded below by 0, so InfSet.sInf is a genuine greatest lower bound on every theorem domain."
     }
   ],
   "omitted_internal_footgun_signoffs": 25,
@@ -255,128 +255,110 @@
     {
       "decl": "ExactPrefixCodeProportionForLargeAlphabets.Profile",
       "discipline": "info-coding",
-      "canonical_reference": "Woryna (2018), arXiv:1804.02531; stated in Section 2 of the companion paper (a length profile is a nonempty ordered tuple of positive integer word lengths)",
+      "canonical_reference": "Woryna (2018), arXiv:1804.02531, Section 1 (ordered length sequence / length profile); stated in Section 2 of the companion paper.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Structure in Defs.lean and the frozen specification (source-only) with fields size : ℕ+ and length : Fin (size : ℕ) → ℕ+. The field types enforce positive profile size and positive integer codeword lengths, representing an ordered tuple of positive word lengths with no sorting or distinctness constraint."
+      "notes": "Declared in ExactPrefixCodeProportionForLargeAlphabets/Defs.lean as a structure with fields size : N+ and length : Fin (size : N) -> N+. The N+ field types encode a nonempty ordered tuple of positive integer lengths with no ordering, distinctness, or upper-bound constraint."
     },
     {
       "decl": "ExactPrefixCodeProportionForLargeAlphabets.Code",
       "discipline": "info-coding",
-      "canonical_reference": "Woryna (2018), arXiv:1804.02531; stated in Section 2 of the companion paper (a code of a given profile is an ordered tuple of words of the prescribed lengths)",
+      "canonical_reference": "Woryna (2018), arXiv:1804.02531, Section 1 (ordered tuple of words of prescribed lengths over an alphabet of size b); stated in Section 2 of the companion paper.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Abbreviation in Defs.lean and the frozen specification (source-only) defining (i : Fin (L.size : ℕ)) → {w : List (Fin b) // w.length = (L.length i : ℕ)}. The definition assumes no lower bound on b : ℕ (at b = 0, Fin 0 is empty and Code 0 L is empty; theorems such as prefixCodes_subset_udCodes and admissibility_iffs assume 2 ≤ b). Choosing Fin b as the b-letter alphabet is a harmless labeling convention; codes are ordered tuples allowing duplicate words at distinct indices."
+      "notes": "Declared in ExactPrefixCodeProportionForLargeAlphabets/Defs.lean as the dependent function type (i : Fin (L.size : N)) -> {w : List (Fin b) // w.length = (L.length i : N)}. Codes are ordered tuples rather than sets, and labeling a b-letter alphabet by Fin b is an indexing convention that narrows no theorem. The abbreviation places no hypothesis on b : N (at b = 0, Fin 0 is empty); theorems such as ExactPrefixCodeProportionForLargeAlphabets.prefixCodes_subset_udCodes, ExactPrefixCodeProportionForLargeAlphabets.admissibility_iffs, ExactPrefixCodeProportionForLargeAlphabets.theoremR, ExactPrefixCodeProportionForLargeAlphabets.theoremOne, and ExactPrefixCodeProportionForLargeAlphabets.theoremSix assume 2 <= b."
     },
     {
       "decl": "ExactPrefixCodeProportionForLargeAlphabets.udCodes",
       "discipline": "info-coding",
-      "canonical_reference": "Woryna (2018), arXiv:1804.02531; stated in Section 2 of the companion paper (uniquely decodable ordered codes with a given length profile)",
+      "canonical_reference": "Woryna (2018), arXiv:1804.02531, Section 1 (uniquely decodable ordered codes with a given length profile); stated in Section 2 of the companion paper.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Definition in Defs.lean and the frozen specification (source-only) giving the set of c : Code b L for which List.flatMap (fun i => (c i).val) is injective on List (Fin (L.size : ℕ)). The definition assumes no bound on b : ℕ (theorems such as prefixCodes_subset_udCodes and admissibility_iffs assume 2 ≤ b). Including the empty index list is equivalent to comparing nonempty index lists because every L.length i has type ℕ+."
+      "notes": "Declared in ExactPrefixCodeProportionForLargeAlphabets/Defs.lean as the set of c : ExactPrefixCodeProportionForLargeAlphabets.Code b L for which fun indices : List (Fin (L.size : N)) => indices.flatMap (fun i => (c i).val) is injective. This matches unique decodability on finite index lists (equivalent to nonempty index lists by ExactPrefixCodeProportionForLargeAlphabets.mem_udCodes_iff_nonempty because each L.length i has type N+). The definition places no hypothesis on b : N; ExactPrefixCodeProportionForLargeAlphabets.prefixCodes_subset_udCodes and ExactPrefixCodeProportionForLargeAlphabets.admissibility_iffs assume 2 <= b."
     },
     {
       "decl": "ExactPrefixCodeProportionForLargeAlphabets.prefixCodes",
       "discipline": "info-coding",
-      "canonical_reference": "Woryna (2018), arXiv:1804.02531; stated in Section 2 of the companion paper (prefix ordered codes with a given length profile)",
+      "canonical_reference": "Woryna (2018), arXiv:1804.02531, Section 1 (prefix-free ordered codes with a given length profile); stated in Section 2 of the companion paper.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Definition in Defs.lean and the frozen specification (source-only) giving the set of c : Code b L such that for all i, j : Fin (L.size : ℕ), (∃ suffix : List (Fin b), (c i).val ++ suffix = (c j).val) implies i = j, which excludes equal words at distinct indices via suffix = []. The definition assumes no bound on b : ℕ (theorems such as prefixCodes_subset_udCodes and admissibility_iffs assume 2 ≤ b)."
+      "notes": "Declared in ExactPrefixCodeProportionForLargeAlphabets/Defs.lean as the set of c : ExactPrefixCodeProportionForLargeAlphabets.Code b L such that for all i j : Fin (L.size : N), (exists suffix : List (Fin b), (c i).val ++ suffix = (c j).val) -> i = j. Including suffix = [] excludes equal words at distinct indices. The definition places no hypothesis on b : N; ExactPrefixCodeProportionForLargeAlphabets.prefixCodes_subset_udCodes and ExactPrefixCodeProportionForLargeAlphabets.admissibility_iffs assume 2 <= b."
     },
     {
       "decl": "ExactPrefixCodeProportionForLargeAlphabets.kraft",
       "discipline": "info-coding",
-      "canonical_reference": "Woryna (2018), arXiv:1804.02531; stated in Section 2 of the companion paper (Kraft sum of a length profile)",
+      "canonical_reference": "Woryna (2018), arXiv:1804.02531, Section 1 (Kraft sum of a length profile); stated in Section 2 of the companion paper.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Definition in Defs.lean and the frozen specification (source-only) summing 1 / (b : ℝ) ^ (L.length i : ℕ) over i : Fin (L.size : ℕ). The definition assumes no bound on b : ℕ; at b = 0, Lean evaluates 1 / 0 = 0 so kraft 0 L = 0. Theorems involving kraft (admissibility_iffs, theoremR, and theoremOne) assume 2 ≤ b."
+      "notes": "Declared in ExactPrefixCodeProportionForLargeAlphabets/Defs.lean as the finite real sum over i : Fin (L.size : N) of 1 / (b : R) ^ (L.length i : N). The definition places no hypothesis on b : N: at b = 0, Lean's real division defines 1 / 0 = 0 so the sum evaluates to 0, whereas ExactPrefixCodeProportionForLargeAlphabets.theoremR and ExactPrefixCodeProportionForLargeAlphabets.theoremOne assume 2 <= b."
     },
     {
       "decl": "ExactPrefixCodeProportionForLargeAlphabets.Admissible",
       "discipline": "info-coding",
-      "canonical_reference": "Woryna (2018), arXiv:1804.02531; stated in Section 2 and Proposition 12 of the companion paper (Kraft-McMillan admissibility of a length profile)",
+      "canonical_reference": "Woryna (2018), arXiv:1804.02531, Section 1 (Kraft-McMillan admissibility condition K_b(L) <= 1); stated in Section 2 and Proposition 12 of the companion paper.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Definition in Defs.lean and the frozen specification (source-only) stating kraft b L ≤ 1. It assumes no bound on b : ℕ (at b = 0, kraft 0 L = 0 ≤ 1 holds under Lean's real division convention) and does not assume nonemptiness of code sets; admissibility_iffs proves the equivalence under 2 ≤ b."
+      "notes": "Declared in ExactPrefixCodeProportionForLargeAlphabets/Defs.lean as the proposition ExactPrefixCodeProportionForLargeAlphabets.kraft b L <= 1. Equivalence with nonemptiness of ExactPrefixCodeProportionForLargeAlphabets.udCodes b L and ExactPrefixCodeProportionForLargeAlphabets.prefixCodes b L is proved separately as ExactPrefixCodeProportionForLargeAlphabets.admissibility_iffs rather than assumed in the definition. The definition places no hypothesis on b : N (at b = 0, ExactPrefixCodeProportionForLargeAlphabets.kraft 0 L = 0 <= 1 holds by real division by zero); ExactPrefixCodeProportionForLargeAlphabets.admissibility_iffs assumes 2 <= b."
     },
     {
       "decl": "ExactPrefixCodeProportionForLargeAlphabets.rho",
       "discipline": "info-coding",
-      "canonical_reference": "Woryna (2018), arXiv:1804.02531; stated in Section 2 of the companion paper (proportion of prefix codes among uniquely decodable codes of a given profile)",
+      "canonical_reference": "Woryna (2018), arXiv:1804.02531, Section 1 (prefix-code proportion among uniquely decodable codes of a given length profile); stated in Section 2 of the companion paper.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Definition in Defs.lean and the frozen specification (source-only) computing ((prefixCodes b L).ncard : ℝ) / ((udCodes b L).ncard : ℝ). The ambient type Code b L is finite for every b : ℕ and L : Profile, so Set.ncard gives exact finite cardinalities. The definition assumes no bound on b and does not require Admissible b L; whenever (udCodes b L).ncard = 0 (for example at b = 0 or on an inadmissible profile), Lean evaluates x / 0 = 0. Theorems theoremR and theoremOne assume 2 ≤ b and kraft b L < 1."
+      "notes": "Declared in ExactPrefixCodeProportionForLargeAlphabets/Defs.lean as ((ExactPrefixCodeProportionForLargeAlphabets.prefixCodes b L).ncard : R) / ((ExactPrefixCodeProportionForLargeAlphabets.udCodes b L).ncard : R) in R. Both sets are subsets of the finite type ExactPrefixCodeProportionForLargeAlphabets.Code b L, so Set.ncard gives exact finite cardinalities rather than its infinite-set default 0. The definition itself places no bound on b : N and no admissibility hypothesis on L, so whenever (ExactPrefixCodeProportionForLargeAlphabets.udCodes b L).ncard = 0 Lean's real division returns 0; ExactPrefixCodeProportionForLargeAlphabets.ncard_udCodes_pos proves the denominator is positive whenever 2 <= b and ExactPrefixCodeProportionForLargeAlphabets.Admissible b L, and ExactPrefixCodeProportionForLargeAlphabets.theoremR and ExactPrefixCodeProportionForLargeAlphabets.theoremOne assume 2 <= b and ExactPrefixCodeProportionForLargeAlphabets.kraft b L < 1."
     },
     {
       "decl": "ExactPrefixCodeProportionForLargeAlphabets.xi",
       "discipline": "info-coding",
-      "canonical_reference": "Woryna (2018), arXiv:1804.02531, Section 1; stated in Section 2 of the companion paper (infimum of the prefix-code proportion over admissible profiles of a given size)",
+      "canonical_reference": "Woryna (2018), arXiv:1804.02531, Section 1 (infimum of the prefix-code proportion over admissible m-word profiles); stated in Section 2 of the companion paper.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Definition in Defs.lean and the frozen specification (source-only) taking sInf of {x : ℝ | ∃ L : Profile, (L.size : ℕ) = m ∧ Admissible b L ∧ x = rho b L}. The definition assumes no bounds on b, m : ℕ; when the set is empty (such as m = 0, or b = 1 with m ≥ 2), Lean evaluates Real.sInf ∅ = 0. Theorems theoremA, propositionS_sign, propositionS_iff, theoremB, theoremR, theoremOne, theoremFour_bounds, theoremFour_factorial, and theoremSix assume or imply 2 ≤ b and 1 ≤ m."
+      "notes": "Declared in ExactPrefixCodeProportionForLargeAlphabets/Defs.lean as sInf {x : R | exists L : ExactPrefixCodeProportionForLargeAlphabets.Profile, (L.size : N) = m and ExactPrefixCodeProportionForLargeAlphabets.Admissible b L and x = ExactPrefixCodeProportionForLargeAlphabets.rho b L} in R. The definition places no hypothesis on b m : N, so when the set is empty (such as m = 0, since L.size has type N+, or b = 1 with m >= 2) Lean's Real.sInf returns 0. ExactPrefixCodeProportionForLargeAlphabets.xi_isGLB proves that the set is nonempty and bounded below whenever 2 <= b and 1 <= m; ExactPrefixCodeProportionForLargeAlphabets.theoremA, ExactPrefixCodeProportionForLargeAlphabets.propositionS_sign, ExactPrefixCodeProportionForLargeAlphabets.propositionS_iff, ExactPrefixCodeProportionForLargeAlphabets.theoremB, ExactPrefixCodeProportionForLargeAlphabets.theoremR, ExactPrefixCodeProportionForLargeAlphabets.theoremOne, ExactPrefixCodeProportionForLargeAlphabets.theoremFour_bounds, ExactPrefixCodeProportionForLargeAlphabets.theoremFour_factorial, and ExactPrefixCodeProportionForLargeAlphabets.theoremSix supply 2 <= b and 1 <= m directly or via their hypotheses."
     },
     {
       "decl": "ExactPrefixCodeProportionForLargeAlphabets.indexMin",
       "discipline": "info-coding",
-      "canonical_reference": "Defined by this work; finite minimum over positive indices below m in Theorem 1, Proposition 2, Corollary 3, and Theorem 8 of the companion paper",
+      "canonical_reference": "Defined by this work; finite minimum over positive integers 1 <= j < m used in Theorem 1, Proposition 2, Corollary 3, and Theorem 8 of the companion paper.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Definition in Defs.lean and the frozen specification (source-only) taking sInf of {x : ℝ | ∃ j : ℕ+, (j : ℕ) < m ∧ x = f j}. The definition assumes no lower bound on m : ℕ; for m ≤ 1 the set is empty and Lean evaluates Real.sInf ∅ = 0. Theorems calling indexMin directly or through printedMinimum (theoremA, propositionS_sign, propositionS_iff, and theoremFour_bounds) assume 2 ≤ m or 3 ≤ m."
+      "notes": "Declared in ExactPrefixCodeProportionForLargeAlphabets/Defs.lean as sInf {x : R | exists j : N+, (j : N) < m and x = f j} in R. The set is always finite (ExactPrefixCodeProportionForLargeAlphabets.indexMin_bddBelow). The definition places no hypothesis on m : N, so for m <= 1 the set is empty and Lean's Real.sInf returns 0 (ExactPrefixCodeProportionForLargeAlphabets.indexMin_one); for 2 <= m the set is nonempty so sInf is its minimum, and ExactPrefixCodeProportionForLargeAlphabets.theoremA, ExactPrefixCodeProportionForLargeAlphabets.propositionS_sign, ExactPrefixCodeProportionForLargeAlphabets.propositionS_iff, and ExactPrefixCodeProportionForLargeAlphabets.theoremFour_bounds assume 2 <= m (or 3 <= m)."
     },
     {
       "decl": "ExactPrefixCodeProportionForLargeAlphabets.printedMinimum",
       "discipline": "info-coding",
-      "canonical_reference": "Defined by this work; closed-form minimum over positive indices below m stated in Theorem 1, Proposition 2, and Corollary 3 of the companion paper",
+      "canonical_reference": "Defined by this work; stated in Theorem 1, Proposition 2, and Corollary 3 of the companion paper.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Definition in Defs.lean and the frozen specification (source-only) applying indexMin m to fun j : ℕ+ => (1 - ((j : ℕ) : ℝ) / (b : ℝ)) ^ (m - (j : ℕ)). The base difference is real subtraction (permitting nonpositive bases when b ≤ j) and the exponent m - (j : ℕ) is natural subtraction, which is nonnegative on the indexMin condition (j : ℕ) < m. The definition assumes no bounds on b, m : ℕ (at m ≤ 1, indexMin yields Real.sInf ∅ = 0; at b = 0, Lean evaluates ((j : ℕ) : ℝ) / 0 = 0); theoremA, propositionS_sign, and propositionS_iff assume or imply 2 ≤ b and 2 ≤ m."
+      "notes": "Declared in ExactPrefixCodeProportionForLargeAlphabets/Defs.lean as ExactPrefixCodeProportionForLargeAlphabets.indexMin m fun j => (1 - ((j : N) : R) / (b : R)) ^ (m - (j : N)) in R. The base uses real subtraction (which is zero or negative when 0 < b and b <= (j : N), whereas at b = 0 Lean's real division gives ((j : N) : R) / 0 = 0 so the base is 1), and the exponent m - (j : N) uses natural-number truncating subtraction, which does not truncate on the elements (j : N) < m selected by ExactPrefixCodeProportionForLargeAlphabets.indexMin. The definition places no hypothesis on b m : N: for m <= 1 the empty infimum in ExactPrefixCodeProportionForLargeAlphabets.indexMin returns 0, and for 2 <= m with b = 0 each selected term is 1 ^ (m - (j : N)) = 1 so the infimum is 1. ExactPrefixCodeProportionForLargeAlphabets.theoremA assumes 2 <= m and m <= b, ExactPrefixCodeProportionForLargeAlphabets.propositionS_sign assumes 3 <= m, 2 <= b, and b <= m - 1, and ExactPrefixCodeProportionForLargeAlphabets.propositionS_iff assumes 2 <= m and 2 <= b."
     },
     {
       "decl": "ExactPrefixCodeProportionForLargeAlphabets.staircaseCount",
       "discipline": "info-coding",
-      "canonical_reference": "Defined by this work; number of uniquely decodable binary codes with the staircase length profile of lengths 1 through j, stated in Lemma 7 and Theorem 8 of the companion paper",
+      "canonical_reference": "Defined by this work; stated in Lemma 7 and Theorem 8 of the companion paper (the number of uniquely decodable binary ordered codes with staircase profile (1, 2, ..., j)).",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Definition in Defs.lean and the frozen specification (source-only) giving (udCodes 2 ⟨j, fun i => ⟨i.val + 1, Nat.zero_lt_succ i.val⟩⟩).ncard for j : ℕ+. The type ℕ+ enforces positive j, the profile assigns lengths 1 through j, and Code 2 _ is finite for every j : ℕ+, so Set.ncard returns the exact finite cardinality."
+      "notes": "Declared in ExactPrefixCodeProportionForLargeAlphabets/Defs.lean as (ExactPrefixCodeProportionForLargeAlphabets.udCodes 2 ⟨j, fun i => ⟨i.val + 1, Nat.zero_lt_succ i.val⟩⟩).ncard in N for j : N+. The parameter type N+ enforces positive profile size j >= 1, and the constructed profile assigns lengths (1, 2, ..., j) over Fin 2. Because ExactPrefixCodeProportionForLargeAlphabets.Code 2 _ is finite, Set.ncard returns the exact finite cardinality rather than its infinite-set default 0."
     },
     {
       "decl": "ExactPrefixCodeProportionForLargeAlphabets.slack",
       "discipline": "info-coding",
-      "canonical_reference": "Woryna (2018), arXiv:1804.02531, Proposition 1; stated in Theorem 10 of the companion paper (least-slack factor of a Kraft sum strictly below one)",
+      "canonical_reference": "Woryna (2018), arXiv:1804.02531, Proposition 1 (least slack of a sub-Kraft sum); stated in Theorem 10 of the companion paper.",
       "restrictions": [],
       "stated_in": [],
       "fidelity": "exact",
-      "notes": "Definition in Defs.lean and the frozen specification (source-only) computing ((b : ℝ) - (r : ℝ)) / (b : ℝ) ^ (q + 1) with natural-number quotient q := i / (b - 1) and remainder r := i % (b - 1). The definition assumes no bounds on b, i : ℕ; when b ≤ 1, truncated natural subtraction yields b - 1 = 0, Lean evaluates i / 0 = 0 and i % 0 = i, and at b = 0 real division yields x / 0 = 0. Theorem theoremSix assumes 2 ≤ b."
-    },
-    {
-      "decl": "ExactPrefixCodeProportionForLargeAlphabets.Tup",
-      "discipline": "info-coding",
-      "canonical_reference": "Defined by this work; Counts.lean, generalizing the ordered code tuple of Section 2 of the companion paper to an arbitrary index type",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Abbreviation in Counts.lean defining (i : ι) → {w : List (Fin b) // w.length = L i} for b : ℕ, an arbitrary index type ι : Type*, and length assignment L : ι → ℕ. The definition assumes no bound on b, no finiteness or nonemptiness on ι, and no positivity on L i (theorems such as prN_opt, udN_opt_le, and eventually_udN_opt_ge add Fintype ι, 2 ≤ b, or 0 < L i as needed). Labeling the alphabet by Fin b is a harmless convention; Tup preserves index ordering and allows duplicate words at distinct indices."
-    },
-    {
-      "decl": "ExactPrefixCodeProportionForLargeAlphabets.Tup.val",
-      "discipline": "info-coding",
-      "canonical_reference": "Defined by this work; Counts.lean, forgetful projection from length-certified tuples to raw indexed word families",
-      "restrictions": [],
-      "stated_in": [],
-      "fidelity": "exact",
-      "notes": "Abbreviation in Counts.lean defining fun i => (c i).val : ι → List (Fin b) for c : Tup b L. It assumes no bounds on b : ℕ, ι : Type*, or L : ι → ℕ, and strips only the Prop-valued length certificate (c i).property while preserving the indexed family of words over Fin b."
+      "notes": "Declared in ExactPrefixCodeProportionForLargeAlphabets/Defs.lean as ((b : R) - (r : R)) / (b : R) ^ (q + 1) in R, where q := i / (b - 1) and r := i % (b - 1) use natural-number truncating subtraction, floor division, and modulo. The definition places no hypothesis on b i : N: at b = 0 or b = 1, natural subtraction b - 1 truncates to 0, giving q = 0 and r = i, and at b = 0 real division by 0 returns 0. ExactPrefixCodeProportionForLargeAlphabets.theoremSix assumes 2 <= b, under which b - 1 >= 1 (so q and r are the Euclidean quotient and remainder of i modulo b - 1 with 0 <= r < b - 1) and (b : R) ^ (q + 1) is nonzero."
     }
   ],
   "shipped_source_files": 20,
