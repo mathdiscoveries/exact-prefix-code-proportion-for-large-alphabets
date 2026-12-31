@@ -279,7 +279,7 @@ theorem ρ_cons_ge' (hb : 2 ≤ b) {N : ℕ} {l : List ℕ} (hl : Pos l) (hN : 0
     _ = pr b l * ((b : ℝ) ^ N * (1 - K b l)) *
           (ud b l * (1 - cN l N * ((b : ℝ) ^ N)⁻¹)) := by rw [hfac]; ring
 
-/-- **Corollary 2.1** for `ρ`, the half that is used. -/
+/-- **Asymptotic extension limit** (§3.1 of the companion paper) for `ρ`, the half that is used. -/
 theorem eventually_ρ_cons_le (hb : 2 ≤ b) {l : List ℕ} (hl : Pos l)
     (hK : K b l < 1) {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1) :
     ∀ᶠ N in Filter.atTop,

@@ -9,7 +9,7 @@ public import ExactPrefixCodeProportionForLargeAlphabets.Factor
 
 set_option autoImplicit false
 
-/-! Counting the words that fail the hypotheses of Lemma 2. -/
+/-! Counting words that fail the quantitative extension step (§3.1 of the companion paper). -/
 
 @[expose] public section
 
@@ -129,7 +129,7 @@ theorem card_filter_border_le (hα : 2 ≤ Fintype.card α) (k N : ℕ) (hk : k 
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **Lemma 2, count.** The words of length `N` that do not extend `c`. -/
+/-- **Quantitative extension step (§3.1), count.** Words of length `N` that do not extend `c`. -/
 theorem card_not_extending_le (hα : 2 ≤ Fintype.card α) {c : ι → List α}
     (hc : Function.Injective (cat c)) (h0 : ∀ i, 0 < (c i).length) {R k N : ℕ}
     (hR : ∀ i, (c i).length ≤ R) (hk : 1 ≤ k) (hN : 3 * k ≤ N + 2)

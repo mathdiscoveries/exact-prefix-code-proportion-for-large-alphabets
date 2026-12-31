@@ -6,7 +6,7 @@ Authors: Tyler B. Hughes
 module
 
 /-!
-# Exact infimum of the prefix-code proportion for alphabets with at least as many letters as words, and for five binary words (`ExactPrefixCodeProportionForLargeAlphabets`)
+# Exact infima of the prefix-code proportion (`ExactPrefixCodeProportionForLargeAlphabets`)
 
 This module declares no definitions or theorems. Import `ExactPrefixCodeProportionForLargeAlphabets` for the definitions and proofs.
 Attribution: Generated and checked by AI systems.

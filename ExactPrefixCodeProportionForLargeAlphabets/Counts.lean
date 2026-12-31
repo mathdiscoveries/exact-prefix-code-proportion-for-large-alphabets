@@ -269,7 +269,7 @@ theorem udN_opt_le (L : ι → ℕ) (hL : ∀ i, 0 < L i) (N : ℕ) :
       Finset.filter_eq_empty_iff.mpr fun w _ h => hc (injective_of_ext h)
     rw [this]; simp
 
-/-- **Corollary 2.1**, lower half of the limit. -/
+/-- **Asymptotic extension limit** (§3.1 of the companion paper), lower half of the limit. -/
 theorem eventually_udN_opt_ge (hb : 2 ≤ b) (L : ι → ℕ) (hL : ∀ i, 0 < L i)
     (hK : kr b L < 1) {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ N in Filter.atTop,

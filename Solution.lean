@@ -8,7 +8,7 @@ module
 public import ExactPrefixCodeProportionForLargeAlphabets
 
 /-!
-# Palomar Solution: Exact infimum of the prefix-code proportion for alphabets with at least as many letters as words, and for five binary words
+# Palomar Solution: Exact infima of the prefix-code proportion
 
 Re-exports the proved theorems of `ExactPrefixCodeProportionForLargeAlphabets` matching `Challenge.lean`
 (`comparator.json`). Zero `sorry`, zero `native_decide`, standard axioms only.

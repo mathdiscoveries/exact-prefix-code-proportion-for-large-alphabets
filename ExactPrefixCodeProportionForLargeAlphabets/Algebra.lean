@@ -30,7 +30,7 @@ public import Mathlib.Tactic.FunProp
 
 set_option autoImplicit false
 
-/-! Section 4 algebra: the inequalities of Steps 1 to 5 of Theorem A. -/
+/-! Algebra for Steps 1 to 5 of Theorem A (Theorem 1, §3.2 in the companion paper). -/
 
 @[expose] public section
 

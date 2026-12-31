@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 /-! For a finite uniquely decodable tuple `c` of positive-length words over a
 finite alphabet of size at least two, with Kraft sum strictly below one, the
-fraction of length-`N` words extending `c` tends to one (Corollary 2.1). -/
+fraction of length-`N` words extending `c` tends to one (asymptotic extension limit, §3.1). -/
 
 @[expose] public section
 
@@ -34,7 +34,7 @@ theorem exists_growth_rate (L : ι → ℕ) {b : ℝ} (hb : 1 < b)
   obtain ⟨β, hβ, hβ'⟩ := (h1.and h2).exists
   exact ⟨β, hβ'.1.le, hβ'.2, hβ.le⟩
 
-/-- **Corollary 2.1, word form.** -/
+/-- **Asymptotic extension limit, word form** (§3.1 of the companion paper). -/
 theorem eventually_extends (hα : 2 ≤ Fintype.card α) {c : ι → List α}
     (hc : Function.Injective (cat c)) (h0 : ∀ i, 0 < (c i).length)
     (hK : ∑ i, ((Fintype.card α : ℝ) ^ (c i).length)⁻¹ < 1)

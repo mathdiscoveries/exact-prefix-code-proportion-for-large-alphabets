@@ -30,9 +30,9 @@ public import Mathlib.Tactic.FunProp
 
 set_option autoImplicit false
 
-/-! Lemma 2, combinatorial half. Let `C` be uniquely decodable and let `k ≥ 1`
-satisfy `3 * k ≤ w.length + 2`. If `w` has no proper border of length at least
-`k` and shares no factor of length at least `k` with a product in `C^*`,
+/-! Combinatorial part of the quantitative extension step (§3.1 of the companion paper). Let `C` be
+uniquely decodable and let `k ≥ 1` satisfy `3 * k ≤ w.length + 2`. If `w` has no proper border of
+length at least `k` and shares no factor of length at least `k` with a product in `C^*`,
 adjoining `w` preserves unique decodability. -/
 
 @[expose] public section
@@ -192,7 +192,7 @@ theorem exists_map_some {t : List (Option ι)} (h : none ∉ t) :
     | none => exact absurd rfl h.1
     | some i => exact ⟨i :: s, rfl⟩
 
-/-- **Lemma 2, combinatorial half.** -/
+/-- **Quantitative extension step, combinatorial part** (§3.1 of the companion paper). -/
 theorem ext_injective (hc : Function.Injective (cat c)) (ha : NoFactor c k w)
     (hb : NoBorder k w) (hN : 3 * k ≤ w.length + 2) (hk : 1 ≤ k) :
     Function.Injective (cat (ext c w)) := by

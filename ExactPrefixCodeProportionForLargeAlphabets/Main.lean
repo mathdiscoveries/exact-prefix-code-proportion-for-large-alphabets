@@ -25,8 +25,8 @@ Credits, as in the companion paper.
   with `m-1` initial lengths equal to one and one long word. Corollary 5 is the case `m = 2`;
   formula (3) is the count of prefix codes; Proposition 1 is the least slack
   used in Theorem 6; Theorem 2 has `2^{-m(m-1)/2}` for distinct lengths.
-* Woryna 2017 (arXiv:1608.08381): the exact count of uniquely decodable codes
-  for profiles with one long word (formula (11) of the 2018 paper).
+* Woryna 2017 (arXiv:1608.08381), §3.2: the exact count of uniquely decodable codes for `(a,…,a,c)`
+  with `a` dividing `c`, including the unit-length case above (formula (11) of the 2018 paper).
 * Woryna 2020 (arXiv:2005.00301): the case `m = 3`.
 * Xu, Zheng, Tian, Chen (DCC 91, 2023): cited beside Woryna for the counting
   step `|UD| ≤ |injective codes|`.
