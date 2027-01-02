@@ -4,9 +4,9 @@
   "files": [
     {
       "path": ".zenodo.json",
-      "source_sha256": "dc12f73619473cb400ec8290fb275239e55a425e6ba3dd3cd6b41ce9dcc7d472",
+      "source_sha256": "77946e7b055720e4e8a8a4ca3f304025bb1497f34065098757906eca1d130441",
       "source_lines": 53,
-      "reader_sha256": "57271d29e77ef4df5251e2e874feb507a1f7d7bae97ba5bf7a1ae04542256229",
+      "reader_sha256": "0fc30ac86f2c5f44b2a2ab164a80908c0ac276ddaf47a1592b3b4a674e607030",
       "reader_lines": 73,
       "summary": "standalone reader metadata export"
     },
