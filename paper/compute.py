@@ -462,7 +462,7 @@ def main():
     e.emit("woryna105", 1 - Q(4, 10), tex=frac_tex(1 - Q(4, 10)))
     e.emit("e1PairsChecked", e1_pairs, note="Grid pairs (b,m) verified for j=m-2 vs j=m-1")
 
-    # Binary factorial table m = 5..10
+    # Binary factorial table m = 5..9
     for m in range(5, 10):
         e.emit(f"binUb{m}", bin_ub3[m], tex=frac_tex(bin_ub3[m]))
         e.emit(f"invFact{m}", Q(1, factorial(m)), tex=frac_tex(Q(1, factorial(m))))

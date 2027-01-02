@@ -6,7 +6,7 @@
     }
   ],
   "title": "Exact infima of the prefix-code proportion",
-  "description": "Lean 4 + Mathlib formalization (exact-prefix-code-proportion-for-large-alphabets; 12 compared theorems: 4 headline main claims and 8 supporting claims; zero sorry in Solution.lean and the audited library, zero native_decide, standard axioms only; Challenge.lean holds the 12 intentional Palomar Comparator sorry placeholders). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/exact-prefix-code-proportion-for-large-alphabets",
+  "description": "Lean 4 + Mathlib formalization (exact-prefix-code-proportion-for-large-alphabets; 12 compared theorems: 4 headline main claims and 8 supporting claims; zero sorry in Solution.lean and the audited library, zero native_decide, standard axioms only; Challenge.lean holds the 12 intentional Palomar Comparator sorry placeholders, and ExactPrefixCodeProportionForLargeAlphabets/Spec.lean (12 statements) and ExactPrefixCodeProportionForLargeAlphabets/SpecBlind.lean (14 statements), which sit in the library folder but are not imported by its root module, by Solution.lean, or by any proof module of the audited library, end in 'by sorry' or 'sorry' on purpose). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/exact-prefix-code-proportion-for-large-alphabets",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",

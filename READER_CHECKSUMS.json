@@ -4,9 +4,9 @@
   "files": [
     {
       "path": ".zenodo.json",
-      "source_sha256": "77946e7b055720e4e8a8a4ca3f304025bb1497f34065098757906eca1d130441",
+      "source_sha256": "dc12f73619473cb400ec8290fb275239e55a425e6ba3dd3cd6b41ce9dcc7d472",
       "source_lines": 53,
-      "reader_sha256": "0fc30ac86f2c5f44b2a2ab164a80908c0ac276ddaf47a1592b3b4a674e607030",
+      "reader_sha256": "57271d29e77ef4df5251e2e874feb507a1f7d7bae97ba5bf7a1ae04542256229",
       "reader_lines": 73,
       "summary": "standalone reader metadata export"
     },
@@ -844,7 +844,7 @@
     },
     {
       "path": "ExactPrefixCodeProportionForLargeAlphabets/receipt.json",
-      "source_sha256": "e307f6806e16825ef3e084851ecd2334a3a58d976a78e3ba8377c8d0a851e8c3",
+      "source_sha256": "d5aed9e549d0cdf2593efaf5cde46956b21f2a13e5bb4896e153ad412911fe33",
       "source_lines": 4087,
       "reader_sha256": "a0b690c8ae197cfc0e2077ba614d2b8c8ef03ab602cdacdd513dd71756483a71",
       "reader_lines": 2129,
@@ -852,9 +852,9 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "c048d87b33b290960600399d20fc03cb8d03674713c98eae827e428284797dd3",
+      "source_sha256": "209ea4597786b04d82fc241157e698d8fffb3d9858d77494e38fac996c7bc57a",
       "source_lines": 32,
-      "reader_sha256": "23d2faa97a3d5aa45a1eac6cb6cb5e4caba95d2171ae9caebc578e55988b6aa0",
+      "reader_sha256": "43c754260aa81e5179f0d5f86aba64e80e13b5dc137f9a708b6f40158dabb22f",
       "reader_lines": 34,
       "summary": "reader checksum note added"
     },
@@ -877,9 +877,9 @@
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "cc210c8050f065be16df2fefd697a0f25b210f3ed0e5a976807a947051ecee85",
+      "source_sha256": "2d289c8e26b4963b9b9d919a99b2d7cff2b64e4140fccea4ff71144134ef2288",
       "source_lines": 165,
-      "reader_sha256": "00d625a2afeb16b88dc833cd0418703bc2986d979a419745a58345a5f7b134f8",
+      "reader_sha256": "975282e8773797240cf63f142fe854d9476b16106517e98782c35ba4ae8195df",
       "reader_lines": 165,
       "summary": "standalone reader metadata export"
     },
